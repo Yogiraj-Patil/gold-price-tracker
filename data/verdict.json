@@ -1,21 +1,21 @@
 {
   "as_of": "2026-12-05",
-  "rate_22k": 11901.0,
-  "rate": 11901.0,
-  "grams_for_10k": 0.8403,
+  "rate_22k": 12096.0,
+  "rate": 12096.0,
+  "grams_for_10k": 0.8267,
   "days_of_data": 52,
   "invest": 10000,
   "verdict": "BUY NOW",
   "reasons": [
     "Today is one of the cheaper days of the last month.",
-    "Today ₹11,901/g -> ₹10,000 buys 0.840 g (30-day average buys 0.817 g, best 0.884 g, worst 0.746 g).",
-    "Rate is 2.7% below the 30-day average (₹12,236).",
-    "Cheapest-rank: 14 of 30 days (1 = cheapest).",
-    "Up 2.15% vs previous day (₹11,651)."
+    "Today ₹12,096/g -> ₹10,000 buys 0.827 g (30-day average buys 0.817 g, best 0.884 g, worst 0.746 g).",
+    "Rate is 1.2% below the 30-day average (₹12,242).",
+    "Cheapest-rank: 16 of 30 days (1 = cheapest).",
+    "Up 3.82% vs previous day (₹11,651)."
   ],
-  "avg_30d": 12235.67,
-  "pct_vs_avg": -2.74,
-  "rank_30d": 14,
+  "avg_30d": 12242.17,
+  "pct_vs_avg": -1.19,
+  "rank_30d": 16,
   "window": 30,
   "store": "chandukaka-chandannagar",
   "store_label": "Chandukaka Chandannagar",
@@ -226,27 +226,27 @@
     },
     {
       "date": "2026-12-05",
-      "rate": 11901.0
+      "rate": 12096.0
     }
   ],
   "silver": {
     "as_of": "2026-12-05",
-    "rate_silver": 161.0,
-    "rate": 161.0,
-    "grams_for_10k": 31.0559,
+    "rate_silver": 165.0,
+    "rate": 165.0,
+    "grams_for_10k": 30.303,
     "days_of_data": 42,
     "invest": 5000,
     "verdict": "BUY NOW",
     "reasons": [
       "Today is one of the cheaper days of the last month.",
-      "Today ₹161/g -> ₹5,000 buys 31.056 g (30-day average buys 29.522 g, best 33.784 g, worst 26.178 g).",
-      "Rate is 4.9% below the 30-day average (₹169).",
-      "Cheapest-rank: 14 of 30 days (1 = cheapest).",
-      "Up 3.87% vs previous day (₹155)."
+      "Today ₹165/g -> ₹5,000 buys 30.303 g (30-day average buys 29.499 g, best 33.784 g, worst 26.178 g).",
+      "Rate is 2.7% below the 30-day average (₹170).",
+      "Cheapest-rank: 16 of 30 days (1 = cheapest).",
+      "Up 6.45% vs previous day (₹155)."
     ],
-    "avg_30d": 169.37,
-    "pct_vs_avg": -4.94,
-    "rank_30d": 14,
+    "avg_30d": 169.5,
+    "pct_vs_avg": -2.65,
+    "rank_30d": 16,
     "window": 30,
     "history": [
       {
@@ -415,7 +415,7 @@
       },
       {
         "date": "2026-12-05",
-        "rate": 161.0
+        "rate": 165.0
       }
     ]
   }
