@@ -1,20 +1,19 @@
 {
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "rate_22k": 12012.0,
   "rate": 12012.0,
   "grams_for_10k": 0.8325,
-  "days_of_data": 55,
+  "days_of_data": 56,
   "invest": 10000,
   "verdict": "OK",
   "reasons": [
     "Today is a middle-of-the-road price: not cheap, not expensive.",
-    "Today ₹12,012/g -> ₹10,000 buys 0.833 g (30-day average buys 0.825 g, best 0.884 g, worst 0.756 g).",
-    "Rate is 0.9% below the 30-day average (₹12,118).",
-    "Cheapest-rank: 16 of 30 days (1 = cheapest).",
-    "Up 0.38% vs previous day (₹11,966)."
+    "Today ₹12,012/g -> ₹10,000 buys 0.833 g (30-day average buys 0.828 g, best 0.884 g, worst 0.756 g).",
+    "Rate is 0.6% below the 30-day average (₹12,079).",
+    "Cheapest-rank: 16 of 30 days (1 = cheapest)."
   ],
-  "avg_30d": 12118.43,
-  "pct_vs_avg": -0.88,
+  "avg_30d": 12079.23,
+  "pct_vs_avg": -0.56,
   "rank_30d": 16,
   "window": 30,
   "store": "chandukaka-chandannagar",
@@ -239,25 +238,28 @@
     {
       "date": "2026-12-08",
       "rate": 12012.0
+    },
+    {
+      "date": "2026-12-09",
+      "rate": 12012.0
     }
   ],
   "silver": {
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "rate_silver": 162.0,
     "rate": 162.0,
     "grams_for_10k": 30.8642,
-    "days_of_data": 45,
+    "days_of_data": 46,
     "invest": 5000,
     "verdict": "BUY NOW",
     "reasons": [
       "Today is one of the cheaper days of the last month.",
-      "Today ₹162/g -> ₹5,000 buys 30.864 g (30-day average buys 29.976 g, best 33.784 g, worst 26.178 g).",
-      "Rate is 2.9% below the 30-day average (₹167).",
-      "Cheapest-rank: 15 of 30 days (1 = cheapest).",
-      "Up 1.25% vs previous day (₹160)."
+      "Today ₹162/g -> ₹5,000 buys 30.864 g (30-day average buys 30.139 g, best 33.784 g, worst 26.178 g).",
+      "Rate is 2.4% below the 30-day average (₹166).",
+      "Cheapest-rank: 15 of 30 days (1 = cheapest)."
     ],
-    "avg_30d": 166.8,
-    "pct_vs_avg": -2.88,
+    "avg_30d": 165.9,
+    "pct_vs_avg": -2.35,
     "rank_30d": 15,
     "window": 30,
     "history": [
@@ -439,6 +441,10 @@
       },
       {
         "date": "2026-12-08",
+        "rate": 162.0
+      },
+      {
+        "date": "2026-12-09",
         "rate": 162.0
       }
     ]
