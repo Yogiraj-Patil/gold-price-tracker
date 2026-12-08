@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08 11:31:04",
+  "generated_at": "2026-12-08 22:09:32",
   "invest": 10000,
   "metal": "gold",
   "stores": [
@@ -473,7 +473,7 @@
   ],
   "rate_22k": 11996.0,
   "silver": {
-    "generated_at": "2026-12-08 11:31:04",
+    "generated_at": "2026-12-08 22:09:32",
     "invest": 5000,
     "metal": "silver",
     "stores": [
