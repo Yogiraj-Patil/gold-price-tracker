@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 04:01:37",
+  "generated_at": "2026-12-09 11:31:05",
   "invest": 10000,
   "metal": "gold",
   "stores": [
@@ -7,16 +7,17 @@
       "key": "chandukaka-chandannagar",
       "label": "Chandukaka Chandannagar",
       "note": "",
-      "rate": 12012.0,
-      "grams_for_10k": 0.8325,
+      "rate": 12003.0,
+      "grams_for_10k": 0.8331,
       "as_of": "2026-12-09",
       "stale": false,
       "verdict": "OK",
       "reasons": [
         "Today is a middle-of-the-road price: not cheap, not expensive.",
-        "Today ₹12,012/g -> ₹10,000 buys 0.833 g (30-day average buys 0.828 g, best 0.884 g, worst 0.756 g).",
+        "Today ₹12,003/g -> ₹10,000 buys 0.833 g (30-day average buys 0.828 g, best 0.884 g, worst 0.756 g).",
         "Rate is 0.6% below the 30-day average (₹12,079).",
-        "Cheapest-rank: 16 of 30 days (1 = cheapest)."
+        "Cheapest-rank: 16 of 30 days (1 = cheapest).",
+        "Down 0.07% vs previous day (₹12,012)."
       ],
       "days_of_data": 56,
       "history": [
@@ -242,7 +243,7 @@
         },
         {
           "date": "2026-12-09",
-          "rate": 12012.0
+          "rate": 12003.0
         }
       ]
     },
@@ -250,16 +251,17 @@
       "key": "chandukaka-alandi",
       "label": "Chandukaka Alandi",
       "note": "Rates are labelled 'applicable for online purchase only'",
-      "rate": 11996.0,
-      "grams_for_10k": 0.8336,
+      "rate": 11987.0,
+      "grams_for_10k": 0.8342,
       "as_of": "2026-12-09",
       "stale": false,
       "verdict": "OK",
       "reasons": [
         "Today is a middle-of-the-road price: not cheap, not expensive.",
-        "Today ₹11,996/g -> ₹10,000 buys 0.834 g (30-day average buys 0.833 g, best 0.881 g, worst 0.758 g).",
-        "Rate is 0.1% below the 30-day average (₹12,007).",
-        "Cheapest-rank: 17 of 30 days (1 = cheapest)."
+        "Today ₹11,987/g -> ₹10,000 buys 0.834 g (30-day average buys 0.833 g, best 0.881 g, worst 0.758 g).",
+        "Rate is 0.2% below the 30-day average (₹12,007).",
+        "Cheapest-rank: 17 of 30 days (1 = cheapest).",
+        "Down 0.08% vs previous day (₹11,996)."
       ],
       "days_of_data": 48,
       "history": [
@@ -453,7 +455,7 @@
         },
         {
           "date": "2026-12-09",
-          "rate": 11996.0
+          "rate": 11987.0
         }
       ]
     }
@@ -466,20 +468,20 @@
   "timing_basis": "best price across 2 store(s), 47 days of common history",
   "best_store": "chandukaka-alandi",
   "best_label": "Chandukaka Alandi",
-  "rate": 11996.0,
-  "grams_for_10k": 0.8336,
+  "rate": 11987.0,
+  "grams_for_10k": 0.8342,
   "reasons": [
-    "Cheapest today: Chandukaka Alandi at ₹11,996/g -> ₹10,000 buys 0.834 g.",
+    "Cheapest today: Chandukaka Alandi at ₹11,987/g -> ₹10,000 buys 0.834 g.",
     "Chandukaka Chandannagar is ₹16/g (0.13%) dearer: the same ₹10,000 of gold costs ₹13 more there (0.0011 g less for the same money).",
     "Timing is judged on the best price across 2 store(s), 47 days of common history:",
     "Today is a middle-of-the-road price: not cheap, not expensive.",
-    "Today ₹11,996/g -> ₹10,000 buys 0.834 g (30-day average buys 0.829 g, best 0.884 g, worst 0.757 g).",
-    "Rate is 0.5% below the 30-day average (₹12,057).",
+    "Today ₹11,987/g -> ₹10,000 buys 0.834 g (30-day average buys 0.829 g, best 0.884 g, worst 0.757 g).",
+    "Rate is 0.6% below the 30-day average (₹12,057).",
     "Cheapest-rank: 16 of 30 days (1 = cheapest)."
   ],
-  "rate_22k": 11996.0,
+  "rate_22k": 11987.0,
   "silver": {
-    "generated_at": "2026-12-09 04:01:37",
+    "generated_at": "2026-12-09 11:31:05",
     "invest": 5000,
     "metal": "silver",
     "stores": [
@@ -487,16 +489,17 @@
         "key": "chandukaka-chandannagar",
         "label": "Chandukaka Chandannagar",
         "note": "",
-        "rate": 162.0,
-        "grams_for_10k": 30.8642,
+        "rate": 160.0,
+        "grams_for_10k": 31.25,
         "as_of": "2026-12-09",
         "stale": false,
         "verdict": "BUY NOW",
         "reasons": [
           "Today is one of the cheaper days of the last month.",
-          "Today ₹162/g -> ₹5,000 buys 30.864 g (30-day average buys 30.139 g, best 33.784 g, worst 26.178 g).",
-          "Rate is 2.4% below the 30-day average (₹166).",
-          "Cheapest-rank: 15 of 30 days (1 = cheapest)."
+          "Today ₹160/g -> ₹5,000 buys 31.250 g (30-day average buys 30.151 g, best 33.784 g, worst 26.178 g).",
+          "Rate is 3.5% below the 30-day average (₹166).",
+          "Cheapest-rank: 14 of 30 days (1 = cheapest).",
+          "Down 1.23% vs previous day (₹162)."
         ],
         "days_of_data": 46,
         "history": [
@@ -682,7 +685,7 @@
           },
           {
             "date": "2026-12-09",
-            "rate": 162.0
+            "rate": 160.0
           }
         ]
       },
@@ -690,16 +693,17 @@
         "key": "chandukaka-alandi",
         "label": "Chandukaka Alandi",
         "note": "Rates are labelled 'applicable for online purchase only'",
-        "rate": 163.0,
-        "grams_for_10k": 30.6748,
+        "rate": 161.0,
+        "grams_for_10k": 31.0559,
         "as_of": "2026-12-09",
         "stale": false,
         "verdict": "BUY NOW",
         "reasons": [
           "Today is one of the cheaper days of the last month.",
-          "Today ₹163/g -> ₹5,000 buys 30.675 g (30-day average buys 30.193 g, best 33.333 g, worst 26.178 g).",
-          "Rate is 1.6% below the 30-day average (₹166).",
-          "Cheapest-rank: 15 of 30 days (1 = cheapest)."
+          "Today ₹161/g -> ₹5,000 buys 31.056 g (30-day average buys 30.205 g, best 33.333 g, worst 26.178 g).",
+          "Rate is 2.7% below the 30-day average (₹166).",
+          "Cheapest-rank: 15 of 30 days (1 = cheapest).",
+          "Down 1.23% vs previous day (₹163)."
         ],
         "days_of_data": 48,
         "history": [
@@ -893,7 +897,7 @@
           },
           {
             "date": "2026-12-09",
-            "rate": 163.0
+            "rate": 161.0
           }
         ]
       }
@@ -906,16 +910,16 @@
     "timing_basis": "best price across 2 store(s), 46 days of common history",
     "best_store": "chandukaka-chandannagar",
     "best_label": "Chandukaka Chandannagar",
-    "rate": 162.0,
-    "grams_for_10k": 30.8642,
+    "rate": 160.0,
+    "grams_for_10k": 31.25,
     "reasons": [
-      "Cheapest today: Chandukaka Chandannagar at ₹162.00/g -> ₹5,000 buys 30.864 g.",
-      "Chandukaka Alandi is ₹1.00/g (0.62%) dearer: the same ₹5,000 of silver costs ₹31 more there (0.1894 g less for the same money).",
+      "Cheapest today: Chandukaka Chandannagar at ₹160.00/g -> ₹5,000 buys 31.250 g.",
+      "Chandukaka Alandi is ₹1.00/g (0.62%) dearer: the same ₹5,000 of silver costs ₹31 more there (0.1941 g less for the same money).",
       "Timing is judged on the best price across 2 store(s), 46 days of common history:",
       "Today is one of the cheaper days of the last month.",
-      "Today ₹162/g -> ₹5,000 buys 30.864 g (30-day average buys 30.139 g, best 33.784 g, worst 26.178 g).",
-      "Rate is 2.4% below the 30-day average (₹166).",
-      "Cheapest-rank: 15 of 30 days (1 = cheapest)."
+      "Today ₹160/g -> ₹5,000 buys 31.250 g (30-day average buys 30.151 g, best 33.784 g, worst 26.178 g).",
+      "Rate is 3.5% below the 30-day average (₹166).",
+      "Cheapest-rank: 14 of 30 days (1 = cheapest)."
     ]
   }
 }
