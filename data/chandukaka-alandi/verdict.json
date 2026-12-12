@@ -1,20 +1,20 @@
 {
   "as_of": "2026-12-12",
-  "rate_22k": 11811.0,
-  "rate": 11811.0,
-  "grams_for_10k": 0.8467,
+  "rate_22k": 11839.0,
+  "rate": 11839.0,
+  "grams_for_10k": 0.8447,
   "days_of_data": 51,
   "invest": 10000,
   "verdict": "OK",
   "reasons": [
     "Today is a middle-of-the-road price: not cheap, not expensive.",
-    "Today ₹11,811/g -> ₹10,000 buys 0.847 g (30-day average buys 0.841 g, best 0.881 g, worst 0.791 g).",
-    "Rate is 0.7% below the 30-day average (₹11,891).",
+    "Today ₹11,839/g -> ₹10,000 buys 0.845 g (30-day average buys 0.841 g, best 0.881 g, worst 0.791 g).",
+    "Rate is 0.4% below the 30-day average (₹11,892).",
     "Cheapest-rank: 16 of 30 days (1 = cheapest).",
-    "Up 1.10% vs previous day (₹11,682)."
+    "Up 1.34% vs previous day (₹11,682)."
   ],
-  "avg_30d": 11891.13,
-  "pct_vs_avg": -0.67,
+  "avg_30d": 11892.07,
+  "pct_vs_avg": -0.45,
   "rank_30d": 16,
   "window": 30,
   "store": "chandukaka-alandi",
@@ -222,27 +222,27 @@
     },
     {
       "date": "2026-12-12",
-      "rate": 11811.0
+      "rate": 11839.0
     }
   ],
   "silver": {
     "as_of": "2026-12-12",
-    "rate_silver": 157.0,
-    "rate": 157.0,
-    "grams_for_10k": 31.8471,
+    "rate_silver": 155.0,
+    "rate": 155.0,
+    "grams_for_10k": 32.2581,
     "days_of_data": 51,
     "invest": 5000,
     "verdict": "BUY NOW",
     "reasons": [
       "Today is one of the cheaper days of the last month.",
-      "Today ₹157/g -> ₹5,000 buys 31.847 g (30-day average buys 30.769 g, best 33.333 g, worst 27.322 g).",
-      "Rate is 3.4% below the 30-day average (₹162).",
-      "Cheapest-rank: 7 of 30 days (1 = cheapest).",
-      "Up 1.95% vs previous day (₹154)."
+      "Today ₹155/g -> ₹5,000 buys 32.258 g (30-day average buys 30.782 g, best 33.333 g, worst 27.322 g).",
+      "Rate is 4.6% below the 30-day average (₹162).",
+      "Cheapest-rank: 6 of 30 days (1 = cheapest).",
+      "Up 0.65% vs previous day (₹154)."
     ],
-    "avg_30d": 162.5,
-    "pct_vs_avg": -3.38,
-    "rank_30d": 7,
+    "avg_30d": 162.43,
+    "pct_vs_avg": -4.58,
+    "rank_30d": 6,
     "window": 30,
     "history": [
       {
@@ -447,7 +447,7 @@
       },
       {
         "date": "2026-12-12",
-        "rate": 157.0
+        "rate": 155.0
       }
     ]
   }
