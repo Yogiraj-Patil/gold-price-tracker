@@ -1,21 +1,23 @@
 {
   "as_of": "2026-12-15",
-  "rate_22k": 11772.0,
-  "rate": 11772.0,
-  "grams_for_10k": 0.8495,
+  "rate_22k": 11707.0,
+  "rate": 11707.0,
+  "grams_for_10k": 0.8542,
   "days_of_data": 62,
   "invest": 10000,
-  "verdict": "OK",
+  "verdict": "BUY NOW",
   "reasons": [
-    "Today is a middle-of-the-road price: not cheap, not expensive.",
-    "Today ₹11,772/g -> ₹10,000 buys 0.849 g (30-day average buys 0.843 g, best 0.884 g, worst 0.790 g).",
-    "Rate is 0.7% below the 30-day average (₹11,856).",
-    "Cheapest-rank: 15 of 30 days (1 = cheapest).",
-    "Vs 62-day average: -6.1%."
+    "Today is one of the cheaper days of the last month.",
+    "Today ₹11,707/g -> ₹10,000 buys 0.854 g (30-day average buys 0.844 g, best 0.884 g, worst 0.790 g).",
+    "Rate is 1.2% below the 30-day average (₹11,854).",
+    "Cheapest-rank: 12 of 30 days (1 = cheapest).",
+    "Down 0.55% vs previous day (₹11,772).",
+    "Rate has fallen 2 days in a row.",
+    "Vs 62-day average: -6.6%."
   ],
-  "avg_30d": 11855.9,
-  "pct_vs_avg": -0.71,
-  "rank_30d": 15,
+  "avg_30d": 11853.73,
+  "pct_vs_avg": -1.24,
+  "rank_30d": 12,
   "window": 30,
   "store": "chandukaka-chandannagar",
   "store_label": "Chandukaka Chandannagar",
@@ -266,26 +268,28 @@
     },
     {
       "date": "2026-12-15",
-      "rate": 11772.0
+      "rate": 11707.0
     }
   ],
   "silver": {
     "as_of": "2026-12-15",
-    "rate_silver": 154.0,
-    "rate": 154.0,
-    "grams_for_10k": 32.4675,
+    "rate_silver": 151.0,
+    "rate": 151.0,
+    "grams_for_10k": 33.1126,
     "days_of_data": 52,
     "invest": 5000,
     "verdict": "BUY NOW",
     "reasons": [
       "Today is one of the cheaper days of the last month.",
-      "Today ₹154/g -> ₹5,000 buys 32.468 g (30-day average buys 31.309 g, best 33.784 g, worst 27.933 g).",
-      "Rate is 3.6% below the 30-day average (₹160).",
-      "Cheapest-rank: 3 of 30 days (1 = cheapest)."
+      "Today ₹151/g -> ₹5,000 buys 33.113 g (30-day average buys 31.328 g, best 33.784 g, worst 27.933 g).",
+      "Rate is 5.4% below the 30-day average (₹160).",
+      "Cheapest-rank: 2 of 30 days (1 = cheapest).",
+      "Down 1.95% vs previous day (₹154).",
+      "Rate has fallen 2 days in a row."
     ],
-    "avg_30d": 159.7,
-    "pct_vs_avg": -3.57,
-    "rank_30d": 3,
+    "avg_30d": 159.6,
+    "pct_vs_avg": -5.39,
+    "rank_30d": 2,
     "window": 30,
     "history": [
       {
@@ -494,7 +498,7 @@
       },
       {
         "date": "2026-12-15",
-        "rate": 154.0
+        "rate": 151.0
       }
     ]
   }
