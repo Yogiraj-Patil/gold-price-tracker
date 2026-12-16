@@ -275,21 +275,22 @@
   ],
   "silver": {
     "as_of": "2026-12-16",
-    "rate_silver": 151.0,
-    "rate": 151.0,
-    "grams_for_10k": 33.1126,
+    "rate_silver": 152.0,
+    "rate": 152.0,
+    "grams_for_10k": 32.8947,
     "days_of_data": 53,
     "invest": 5000,
     "verdict": "BUY NOW",
     "reasons": [
       "Today is one of the cheaper days of the last month.",
-      "Today ₹151/g -> ₹5,000 buys 33.113 g (30-day average buys 31.513 g, best 33.784 g, worst 28.736 g).",
-      "Rate is 4.8% below the 30-day average (₹159).",
-      "Cheapest-rank: 2 of 30 days (1 = cheapest)."
+      "Today ₹152/g -> ₹5,000 buys 32.895 g (30-day average buys 31.506 g, best 33.784 g, worst 28.736 g).",
+      "Rate is 4.2% below the 30-day average (₹159).",
+      "Cheapest-rank: 4 of 30 days (1 = cheapest).",
+      "Up 0.66% vs previous day (₹151)."
     ],
-    "avg_30d": 158.67,
-    "pct_vs_avg": -4.83,
-    "rank_30d": 2,
+    "avg_30d": 158.7,
+    "pct_vs_avg": -4.22,
+    "rank_30d": 4,
     "window": 30,
     "history": [
       {
@@ -502,7 +503,7 @@
       },
       {
         "date": "2026-12-16",
-        "rate": 151.0
+        "rate": 152.0
       }
     ]
   }
