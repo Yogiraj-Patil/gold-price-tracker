@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15 14:21:17",
+  "generated_at": "2026-12-16 06:36:37",
   "invest": 10000,
   "metal": "gold",
   "stores": [
@@ -9,19 +9,17 @@
       "note": "",
       "rate": 11707.0,
       "grams_for_10k": 0.8542,
-      "as_of": "2026-12-15",
+      "as_of": "2026-12-16",
       "stale": false,
-      "verdict": "BUY NOW",
+      "verdict": "OK",
       "reasons": [
-        "Today is one of the cheaper days of the last month.",
-        "Today ₹11,707/g -> ₹10,000 buys 0.854 g (30-day average buys 0.844 g, best 0.884 g, worst 0.790 g).",
-        "Rate is 1.2% below the 30-day average (₹11,854).",
+        "Today is a middle-of-the-road price: not cheap, not expensive.",
+        "Today ₹11,707/g -> ₹10,000 buys 0.854 g (30-day average buys 0.846 g, best 0.884 g, worst 0.796 g).",
+        "Rate is 1.0% below the 30-day average (₹11,822).",
         "Cheapest-rank: 12 of 30 days (1 = cheapest).",
-        "Down 0.55% vs previous day (₹11,772).",
-        "Rate has fallen 2 days in a row.",
-        "Vs 62-day average: -6.6%."
+        "Vs 63-day average: -6.5%."
       ],
-      "days_of_data": 62,
+      "days_of_data": 63,
       "history": [
         {
           "date": "2026-10-14",
@@ -269,6 +267,10 @@
         },
         {
           "date": "2026-12-15",
+          "rate": 11707.0
+        },
+        {
+          "date": "2026-12-16",
           "rate": 11707.0
         }
       ]
@@ -532,7 +534,7 @@
   ],
   "rate_22k": 11686.0,
   "silver": {
-    "generated_at": "2026-12-15 14:21:17",
+    "generated_at": "2026-12-16 06:36:37",
     "invest": 5000,
     "metal": "silver",
     "stores": [
@@ -542,18 +544,16 @@
         "note": "",
         "rate": 151.0,
         "grams_for_10k": 33.1126,
-        "as_of": "2026-12-15",
+        "as_of": "2026-12-16",
         "stale": false,
         "verdict": "BUY NOW",
         "reasons": [
           "Today is one of the cheaper days of the last month.",
-          "Today ₹151/g -> ₹5,000 buys 33.113 g (30-day average buys 31.328 g, best 33.784 g, worst 27.933 g).",
-          "Rate is 5.4% below the 30-day average (₹160).",
-          "Cheapest-rank: 2 of 30 days (1 = cheapest).",
-          "Down 1.95% vs previous day (₹154).",
-          "Rate has fallen 2 days in a row."
+          "Today ₹151/g -> ₹5,000 buys 33.113 g (30-day average buys 31.513 g, best 33.784 g, worst 28.736 g).",
+          "Rate is 4.8% below the 30-day average (₹159).",
+          "Cheapest-rank: 2 of 30 days (1 = cheapest)."
         ],
-        "days_of_data": 52,
+        "days_of_data": 53,
         "history": [
           {
             "date": "2026-10-24",
@@ -761,6 +761,10 @@
           },
           {
             "date": "2026-12-15",
+            "rate": 151.0
+          },
+          {
+            "date": "2026-12-16",
             "rate": 151.0
           }
         ]
