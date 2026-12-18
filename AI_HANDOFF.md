@@ -19,7 +19,7 @@ Current stores (see `scraper/stores.json`):
 | key | label | source | how read |
 |---|---|---|---|
 | `chandukaka-chandannagar` | Chandukaka Chandannagar | https://chandukakasaraf.in/ | browser clicks "Today's Metal Rates"; silver quoted per 1 KG |
-| `chandukaka-alandi` | Chandukaka Alandi | https://csjewels.com/ ("Metal Rates" menu) | JavaScript fills the rates -> `render: "browser"`; silver per 1 g |
+| `chandukaka-alandi` | Chandukaka Alandi | `https://cmsbackend.csjewels.com/api/storefront/metal-rates?tenant_domain=csjewels.com&platform=web` | public JSON API; match each `material_name` to its `rate`, and use `updated_on`; silver per 1 g |
 
 Naming convention for new stores: `<brand>-<area>`, lowercase, hyphens (e.g. `png-kharadi`,
 `png-chandannagar`, `ranka-charholi-alandi`). Label = readable name shown in the UI.
@@ -83,7 +83,7 @@ the store then appears automatically in the fetch, analysis, dashboard tabs/tabl
 | `label` | yes | display name |
 | `url` | yes | page that shows the rates |
 | `data_dir` | yes | `data/<key>` (folder is created automatically; first store alone uses plain `data`) |
-| `render` | yes | `"http"` = plain request first, headless browser as fallback (use when rates are in the HTML). `"browser"` = headless browser only (rates are inserted by JavaScript after load) |
+| `render` | yes | `"http"` = plain request first, headless browser as fallback; regexes can parse HTML or JSON response text. `"browser"` = headless browser only (rates are inserted by JavaScript after load) |
 | `click_text` | browser | optional accessible button name to click before reading, e.g. `"Today's Metal Rates"` |
 | `wait_text` | browser | text that appears once rates have loaded, e.g. `"22KT Gold"` (script waits up to 45 s for it) |
 | `anchor` | optional | text from which to start reading (avoids matching earlier text on the page) |
@@ -96,18 +96,17 @@ the store then appears automatically in the fetch, analysis, dashboard tabs/tabl
 | `note` | optional | caveat shown on the dashboard (e.g. "online purchase only") |
 
 JSON rules: no comments, no trailing commas, **backslashes doubled** (`"\\s+"`, `"\\d"`, `"\\b"`).
-Regexes run case-insensitively over the page text with whitespace collapsed to single spaces.
+Regexes run case-insensitively over the response/page text with whitespace collapsed to single spaces.
 Prices may contain commas (`13,511`); the parser strips them.
 
 ### Procedure
 1. **Open the page in a normal browser and read how rates appear.** Note: the 22K gold, 24K gold and silver values,
    the unit each is quoted in (per 1 g / 10 g / 500 g / 1 kg), and the "updated on" text.
-2. **Decide `render`.** Right-click -> View Source (not Inspect): if the numbers are in the source, use `"http"`.
-   If they are missing there (filled by JavaScript, often after hover/click or a few seconds), use `"browser"`.
-   Optionally find the JSON API the page calls (DevTools -> Network -> Fetch/XHR) - but do NOT hard-code site API
-   keys or tokens; reading the rendered page is preferred.
-3. **Write the regexes against the text a browser would give**, e.g. `... 22K 13117 24K 14180 Silver 198 ...`
-   (see gotcha 1 about spacing). Test them (section 5) before committing.
+2. **Decide `render`.** Use `"http"` for rates present in the page source or on a public JSON endpoint. Use
+   `"browser"` when rates are inserted into the page by JavaScript, adding `click_text` or `wait_text` if needed.
+   Never hard-code private API keys or tokens.
+3. **Write the regexes against the actual response text** (page text or JSON), e.g.
+   `... 22K 13117 24K 14180 Silver 198 ...` (see gotcha 1 about spacing). Test them (section 5) before committing.
 4. **Add the object**, keep `key` unique, put `silver_per_grams` right for the site.
 5. **Test locally with the snippet in section 5**, then run the workflow once (section 6) and confirm the
    "Fetch rates" step prints `[<key>] saved. 22K = ...`.
