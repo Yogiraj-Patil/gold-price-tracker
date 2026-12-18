@@ -20,7 +20,7 @@ Stores are listed in `scraper/stores.json`. Naming convention: `<brand>-<area>`,
 | Store | Source | Data files |
 |---|---|---|
 | Chandukaka Chandannagar | https://chandukakasaraf.in/ (open "Today's Metal Rates"; read with a headless browser) | `data/history.csv`, `data/verdict.json` |
-| Chandukaka Alandi | https://csjewels.com/ ("Metal Rates" menu; loaded by script, so read with a headless browser) | `data/chandukaka-alandi/history.csv`, `data/chandukaka-alandi/verdict.json` |
+| Chandukaka Alandi | CS Jewels public metal-rates API (JSON; fetched directly) | `data/chandukaka-alandi/history.csv`, `data/chandukaka-alandi/verdict.json` |
 
 **How it fits together**
 1. `fetch_rate.py` reads every store in `stores.json` and appends one row per day to that store's `history.csv`. One store failing never blocks the others.

@@ -16,16 +16,14 @@
   {
     "key": "chandukaka-alandi",
     "label": "Chandukaka Alandi",
-    "url": "https://csjewels.com/",
+    "url": "https://cmsbackend.csjewels.com/api/storefront/metal-rates?tenant_domain=csjewels.com&platform=web",
     "data_dir": "data/chandukaka-alandi",
-    "render": "browser",
-    "wait_text": "Updated On",
-    "anchor": "Metal Rate",
-    "rate_22k_re": "\\b22K\\s+(\\d[\\d,]*)",
-    "rate_24k_re": "\\b24K\\s+(\\d[\\d,]*)",
-    "updated_re": "Updated On,?:?\\s*(\\d{4}-\\d{2}-\\d{2}\\s+\\d{2}:\\d{2}:\\d{2})",
+    "render": "http",
+    "rate_22k_re": "\"material_name\"\\s*:\\s*\"22K\"\\s*,\\s*\"rate\"\\s*:\\s*\"([\\d,.]+)\"",
+    "rate_24k_re": "\"material_name\"\\s*:\\s*\"24K\"\\s*,\\s*\"rate\"\\s*:\\s*\"([\\d,.]+)\"",
+    "updated_re": "updated_on\"\\s*:\\s*\"([\\d-]+\\s+[\\d:]+)\"",
     "note": "Rates are labelled 'applicable for online purchase only'",
-    "rate_silver_re": "\\bSilver\\s+(\\d[\\d,.]*)",
+    "rate_silver_re": "\"material_name\"\\s*:\\s*\"Silver\"\\s*,\\s*\"rate\"\\s*:\\s*\"([\\d,.]+)\"",
     "silver_per_grams": 1
   }
 ]
