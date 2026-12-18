@@ -5,7 +5,7 @@ Fields per store:
   label       name shown on the dashboard and in notifications
   url         page that shows the rates
   data_dir    folder (relative to the repo root) for this store's history.csv and verdict.json
-  render      "http"    = plain request first, headless browser as fallback (server-rendered pages)
+  render      "http"    = plain request first, headless browser as fallback (HTML or JSON pages)
               "browser" = headless browser only (rates are filled in by JavaScript)
   click_text  (browser) optional accessible button name to click before reading rates
   wait_text   (browser) text that appears on the page once the rates have loaded
