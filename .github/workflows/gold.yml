@@ -52,6 +52,9 @@ jobs:
           MANUAL_RATE_SILVER: ${{ inputs.manual_rate_silver }}
           MANUAL_STORE: ${{ inputs.manual_store }}
         run: python scraper/fetch_rate.py
+      - name: Collect global market inputs
+        continue-on-error: true   # forecast inputs are optional; store-rate collection remains primary
+        run: python scraper/fetch_market_data.py
       - name: Analyze
         run: python scraper/analyze.py
       - name: Commit data

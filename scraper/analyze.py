@@ -12,6 +12,7 @@ import statistics
 from datetime import datetime, timedelta, timezone
 
 import stores
+import forecast
 
 INVEST = 10000          # Rs spent per purchase, gold
 INVEST_SILVER = 5000    # Rs spent per purchase, silver
@@ -213,10 +214,15 @@ def main():
     if not gold_items:
         print("No store data; nothing to summarise.")
         return
+    market_rows = forecast.read_market_history(stores.MARKET_HISTORY_PATH)
     summary = build_summary(gold_items)
     summary["rate_22k"] = summary.get("rate")                  # kept for older consumers
     if silver_items:
         summary["silver"] = build_summary(silver_items, invest=INVEST_SILVER, name="silver")
+    summary["forecasts"] = {
+        "gold": forecast.forecast_metal(gold_items, market_rows, "gold"),
+        "silver": forecast.forecast_metal(silver_items, market_rows, "silver"),
+    }
     with open(stores.SUMMARY_PATH, "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
     print(f"[overall gold] {summary['verdict']} - best: {summary.get('best_label')}")
