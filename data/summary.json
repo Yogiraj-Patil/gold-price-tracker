@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19 11:31:26",
+  "generated_at": "2026-12-19 11:54:45",
   "invest": 10000,
   "metal": "gold",
   "stores": [
@@ -555,7 +555,7 @@
   ],
   "rate_22k": 11640.0,
   "silver": {
-    "generated_at": "2026-12-19 11:31:26",
+    "generated_at": "2026-12-19 11:54:45",
     "invest": 5000,
     "metal": "silver",
     "stores": [
@@ -1065,5 +1065,217 @@
       "Rate is 3.8% below the 30-day average (₹158).",
       "Cheapest-rank: 4 of 30 days (1 = cheapest)."
     ]
+  },
+  "forecasts": {
+    "gold": {
+      "metal": "gold",
+      "market_context": {
+        "status": "collecting",
+        "days_collected": 0
+      },
+      "stores": [
+        {
+          "key": "chandukaka-chandannagar",
+          "label": "Chandukaka Chandannagar",
+          "current_rate": 11688.0,
+          "as_of": "2026-12-19",
+          "age_days": 0,
+          "horizons": {
+            "1": {
+              "status": "experimental",
+              "horizon_days": 1,
+              "direction": "uncertain",
+              "probability_up_pct": 46,
+              "expected_rate": 11671.27,
+              "range_80_low": 11454.83,
+              "range_80_high": 11891.8,
+              "model_source": "store_history",
+              "market_pairs": 0,
+              "history_days": 66,
+              "backtest": {
+                "samples": 53,
+                "model_mae_pct": 1.231,
+                "unchanged_mae_pct": 1.037,
+                "skill_pct": -18.7,
+                "beats_unchanged": false
+              }
+            },
+            "5": {
+              "status": "experimental",
+              "horizon_days": 5,
+              "direction": "down",
+              "probability_up_pct": 41,
+              "expected_rate": 11604.6,
+              "range_80_low": 11128.9,
+              "range_80_high": 12100.63,
+              "model_source": "store_history",
+              "market_pairs": 0,
+              "history_days": 66,
+              "backtest": {
+                "samples": 49,
+                "model_mae_pct": 3.613,
+                "unchanged_mae_pct": 2.834,
+                "skill_pct": -27.5,
+                "beats_unchanged": false
+              }
+            }
+          }
+        },
+        {
+          "key": "chandukaka-alandi",
+          "label": "Chandukaka Alandi",
+          "current_rate": 11640.0,
+          "as_of": "2026-12-19",
+          "age_days": 0,
+          "horizons": {
+            "1": {
+              "status": "experimental",
+              "horizon_days": 1,
+              "direction": "down",
+              "probability_up_pct": 40,
+              "expected_rate": 11603.12,
+              "range_80_low": 11426.99,
+              "range_80_high": 11781.96,
+              "model_source": "store_history",
+              "market_pairs": 0,
+              "history_days": 56,
+              "backtest": {
+                "samples": 43,
+                "model_mae_pct": 1.141,
+                "unchanged_mae_pct": 1.015,
+                "skill_pct": -12.4,
+                "beats_unchanged": false
+              }
+            },
+            "5": {
+              "status": "experimental",
+              "horizon_days": 5,
+              "direction": "down",
+              "probability_up_pct": 28,
+              "expected_rate": 11456.77,
+              "range_80_low": 11071.54,
+              "range_80_high": 11855.39,
+              "model_source": "store_history",
+              "market_pairs": 0,
+              "history_days": 56,
+              "backtest": {
+                "samples": 39,
+                "model_mae_pct": 3.605,
+                "unchanged_mae_pct": 2.705,
+                "skill_pct": -33.3,
+                "beats_unchanged": false
+              }
+            }
+          }
+        }
+      ],
+      "method": "Recent drift and volatility; spot/FX-linked beta when enough history exists.",
+      "disclaimer": "Experimental statistical estimate, not financial advice. Historical patterns may not persist."
+    },
+    "silver": {
+      "metal": "silver",
+      "market_context": {
+        "status": "collecting",
+        "days_collected": 0
+      },
+      "stores": [
+        {
+          "key": "chandukaka-chandannagar",
+          "label": "Chandukaka Chandannagar",
+          "current_rate": 152.0,
+          "as_of": "2026-12-19",
+          "age_days": 0,
+          "horizons": {
+            "1": {
+              "status": "experimental",
+              "horizon_days": 1,
+              "direction": "uncertain",
+              "probability_up_pct": 46,
+              "expected_rate": 151.6,
+              "range_80_low": 146.51,
+              "range_80_high": 156.87,
+              "model_source": "store_history",
+              "market_pairs": 0,
+              "history_days": 56,
+              "backtest": {
+                "samples": 43,
+                "model_mae_pct": 2.004,
+                "unchanged_mae_pct": 1.79,
+                "skill_pct": -11.9,
+                "beats_unchanged": false
+              }
+            },
+            "5": {
+              "status": "experimental",
+              "horizon_days": 5,
+              "direction": "down",
+              "probability_up_pct": 41,
+              "expected_rate": 150.03,
+              "range_80_low": 138.99,
+              "range_80_high": 161.94,
+              "model_source": "store_history",
+              "market_pairs": 0,
+              "history_days": 56,
+              "backtest": {
+                "samples": 39,
+                "model_mae_pct": 5.178,
+                "unchanged_mae_pct": 4.516,
+                "skill_pct": -14.7,
+                "beats_unchanged": false
+              }
+            }
+          }
+        },
+        {
+          "key": "chandukaka-alandi",
+          "label": "Chandukaka Alandi",
+          "current_rate": 152.0,
+          "as_of": "2026-12-19",
+          "age_days": 0,
+          "horizons": {
+            "1": {
+              "status": "experimental",
+              "horizon_days": 1,
+              "direction": "down",
+              "probability_up_pct": 41,
+              "expected_rate": 151.27,
+              "range_80_low": 147.06,
+              "range_80_high": 155.61,
+              "model_source": "store_history",
+              "market_pairs": 0,
+              "history_days": 56,
+              "backtest": {
+                "samples": 43,
+                "model_mae_pct": 1.807,
+                "unchanged_mae_pct": 1.587,
+                "skill_pct": -13.9,
+                "beats_unchanged": false
+              }
+            },
+            "5": {
+              "status": "experimental",
+              "horizon_days": 5,
+              "direction": "down",
+              "probability_up_pct": 31,
+              "expected_rate": 148.4,
+              "range_80_low": 139.32,
+              "range_80_high": 158.08,
+              "model_source": "store_history",
+              "market_pairs": 0,
+              "history_days": 56,
+              "backtest": {
+                "samples": 39,
+                "model_mae_pct": 5.404,
+                "unchanged_mae_pct": 4.352,
+                "skill_pct": -24.2,
+                "beats_unchanged": false
+              }
+            }
+          }
+        }
+      ],
+      "method": "Recent drift and volatility; spot/FX-linked beta when enough history exists.",
+      "disclaimer": "Experimental statistical estimate, not financial advice. Historical patterns may not persist."
+    }
   }
 }
