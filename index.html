@@ -48,6 +48,18 @@
   </div>
 
   <div class="card">
+    <b>Experimental short-term forecast</b>
+    <p class="muted" id="forecastStatus">Forecast unavailable until data is loaded.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Store</th><th>Next day</th><th>Next 5 days</th><th>Model validation</th></tr></thead>
+        <tbody id="forecastRows"></tbody>
+      </table>
+    </div>
+    <p class="muted">Probabilities and 80% ranges are experimental estimates, not guarantees or financial advice.</p>
+  </div>
+
+  <div class="card">
     <b id="tableTitle">Latest price at each store</b>
     <div class="tablewrap">
       <table>
@@ -76,6 +88,52 @@ const el = id => document.getElementById(id);
 const money = (n, dp) => '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: dp, maximumFractionDigits: dp });
 let chart, summary, metal = 'gold';
 
+function renderForecast() {
+  const status = el('forecastStatus'), tbody = el('forecastRows');
+  tbody.replaceChildren();
+  const data = summary && summary.forecasts && summary.forecasts[metal];
+  if (!data) {
+    status.textContent = 'Forecast not available in this summary yet. Run the updated workflow to generate it.';
+    return;
+  }
+  const market = data.market_context || {};
+  status.textContent = market.status === 'stale'
+    ? `Market benchmark data is stale (${market.age_days} days old); forecasts use store history only.`
+    : market.status === 'available'
+    ? `Using store rates and spot/FX history (${market.days_collected} daily market samples).`
+    : `Market benchmarks are warming up (${market.days_collected || 0} daily samples); estimates currently rely on store-rate history.`;
+  const describe = forecast => {
+    if (forecast && forecast.status === 'stale_history') return `Withheld: store rate is stale (as of ${forecast.as_of})`;
+    if (!forecast || forecast.status === 'collecting_history') return 'Collecting store history';
+    const direction = forecast.direction === 'up' ? 'Leaning up'
+      : forecast.direction === 'down' ? 'Leaning down' : 'Uncertain';
+    return `${direction} · ${forecast.probability_up_pct}% chance up · center ${money(forecast.expected_rate, METALS[metal].dp)}/g · 80% ${money(forecast.range_80_low, METALS[metal].dp)}–${money(forecast.range_80_high, METALS[metal].dp)}`;
+  };
+  data.stores.forEach(store => {
+    const tr = document.createElement('tr');
+    const label = document.createElement('td');
+    label.textContent = store.label;
+    tr.appendChild(label);
+    ['1', '5'].forEach(horizon => {
+      const td = document.createElement('td');
+      td.textContent = describe(store.horizons[horizon]);
+      tr.appendChild(td);
+    });
+    const validation = document.createElement('td');
+    validation.textContent = ['1-day', '5-day'].map((label, index) => {
+      const forecast = store.horizons[index === 0 ? '1' : '5'];
+      if (forecast && forecast.status === 'stale_history') return `${label}: stale history`;
+      const backtest = forecast && forecast.backtest;
+      if (!backtest || backtest.samples < 8) return `${label}: backtest warming up`;
+      return backtest.beats_unchanged
+        ? `${label}: beat unchanged by ${backtest.skill_pct}% MAE`
+        : `${label}: no edge over unchanged`;
+    }).join('; ');
+    tr.appendChild(validation);
+    tbody.appendChild(tr);
+  });
+}
+
 function pickMetal() {
   let m = new URLSearchParams(location.search).get('metal');
   try { m = m || localStorage.getItem('metal'); } catch (e) {}
@@ -87,6 +145,7 @@ function render() {
   document.querySelectorAll('.metal').forEach(b => b.classList.toggle('on', b.dataset.m === metal));
   try { localStorage.setItem('metal', metal); } catch (e) {}
   SiteHeader.setMetal(metal);
+  renderForecast();
   el('thRate').textContent = M.label + ' ₹/g';
   const invest = (v && v.invest) || summary.invest;
   el('thBuys').textContent = '₹' + invest.toLocaleString('en-IN') + ' buys';

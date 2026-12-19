@@ -25,6 +25,7 @@ for _s in STORES:
     _s["dir"] = os.path.join(ROOT, _s["data_dir"])
 
 SUMMARY_PATH = os.path.join(ROOT, "data", "summary.json")
+MARKET_HISTORY_PATH = os.path.join(ROOT, "data", "market_history.csv")
 
 
 def paths(store):

@@ -27,7 +27,11 @@ Stores are listed in `scraper/stores.json`. Naming convention: `<brand>-<area>`,
 2. `analyze.py` gives each store its own timing verdict, then writes `data/summary.json`: today's price at every store, the cheapest store, and **one common verdict**.
 3. The common verdict = *which store to buy from* (lowest 22K ₹/g among stores with a rate from the last 2 days) + *whether it is a good time* (judged on the best available price across stores, using only days where all stores have data; until 7 such days exist it uses the store with the longest history).
 4. `notify.py` sends ONE message (email / ntfy / WhatsApp) with the common verdict, every store's latest rate and the reasons, but only when every store fetch succeeds.
-5. `index.html` shows the common verdict, a table of the latest price at each store, and one chart with every store's history.
+5. `fetch_market_data.py` records public gold/silver spot prices and USD/INR snapshots in `data/market_history.csv`.
+6. `analyze.py` writes experimental 1-day and 5-day direction estimates to `data/summary.json`; `index.html` shows these beside the existing timing verdict.
+7. `index.html` also shows the common verdict, a table of the latest price at each store, and one chart with every store's history.
+
+**Forecasts are experimental, not financial advice.** The model estimates recent drift and volatility, uses spot/FX-linked price history when enough observations overlap, and compares its rolling forecast error with an unchanged-price baseline. The free [Gold API](https://gold-api.com/docs) supplies live USD spot prices per troy ounce; [ExchangeRate-API](https://open.er-api.com/) supplies USD/INR. Historical benchmark collection starts when the updated workflow first runs, so initial forecasts may use store history only and should be treated as low-confidence until enough market samples and backtest results accumulate. A forecast that does not beat the unchanged baseline is explicitly marked as having no demonstrated edge.
 
 **Changing the header / menu text**: edit `site.js` only (app title, subtitle, page titles and menu). Both pages build their header from it, and `site.css` holds its styling. A new page = one more entry in `SITE.pages` plus `<header id="site-header"></header>` and `SiteHeader.render('<id>')` in that page.
 
