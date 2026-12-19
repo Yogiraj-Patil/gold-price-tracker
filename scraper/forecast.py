@@ -208,35 +208,56 @@ def forecast_metal(items, market_rows, metal):
     )
     market_is_fresh = market_age is not None and market_age <= STALE_DAYS
     market_returns = log_returns(market_by_metal[metal]) if market_is_fresh else {}
-    results = []
+    live_items = []
     for store, _, rate_days in items:
         age = (today - datetime.strptime(rate_days[-1][0], "%Y-%m-%d").date()).days
-        if age > STALE_DAYS:
-            horizons = {
-                str(days): {
-                    "status": "stale_history",
-                    "history_days": len(rate_days),
-                    "as_of": rate_days[-1][0],
-                }
-                for days in HORIZONS
+        if age <= STALE_DAYS:
+            live_items.append((store, rate_days))
+
+    horizons = {}
+    if live_items:
+        daily_by_store = [
+            {day: rate for day, rate in rate_days}
+            for _, rate_days in live_items
+        ]
+        shared_dates = sorted(set.intersection(*(set(rates) for rates in daily_by_store)))
+        overall_rates = [
+            (day, statistics.median(rates[day] for rates in daily_by_store))
+            for day in shared_dates
+        ]
+        horizons = {
+            str(days): forecast_horizon(overall_rates, market_returns, days)
+            for days in HORIZONS
+        }
+        status = "experimental" if len(overall_rates) >= MIN_HISTORY_DAYS else "collecting_history"
+        as_of = overall_rates[-1][0] if overall_rates else None
+        current_rate = overall_rates[-1][1] if overall_rates else None
+    else:
+        latest_date = max(
+            (rate_days[-1][0] for _, _, rate_days in items),
+            default=None,
+        )
+        horizon_status = "stale_history" if items else "collecting_history"
+        horizons = {
+            str(days): {
+                "status": horizon_status,
+                "as_of": latest_date,
             }
-        else:
-            horizons = {
-                str(days): forecast_horizon(rate_days, market_returns, days)
-                for days in HORIZONS
-            }
-        results.append({
-            "key": store["key"],
-            "label": store["label"],
-            "current_rate": rate_days[-1][1],
-            "as_of": rate_days[-1][0],
-            "age_days": age,
-            "horizons": horizons,
-        })
+            for days in HORIZONS
+        }
+        status = horizon_status
+        as_of = latest_date
+        current_rate = None
+
     return {
         "metal": metal,
         "market_context": market_context(market_rows, market_by_metal, today),
-        "stores": results,
-        "method": "Recent drift and volatility; spot/FX-linked beta when enough history exists.",
+        "status": status,
+        "store_labels": [store["label"] for store, _ in live_items],
+        "stores_included": len(live_items),
+        "as_of": as_of,
+        "current_rate": current_rate,
+        "horizons": horizons,
+        "method": "Median rate across fresh stores; recent drift and volatility with spot/FX-linked beta when enough history exists.",
         "disclaimer": "Experimental statistical estimate, not financial advice. Historical patterns may not persist.",
     }

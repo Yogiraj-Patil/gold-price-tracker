@@ -87,20 +87,24 @@ class ForecastTests(unittest.TestCase):
         self.assertEqual(snapshot["usd_inr"], 90)
         self.assertEqual(get_json.call_count, 3)
 
-    def test_forecast_payload_contains_store_horizons_and_market_warmup(self):
+    def test_forecast_payload_is_overall_consensus_not_per_store(self):
         today = datetime.now(forecast.IST).date()
         start = today - timedelta(days=34)
-        rates = [
-            ((start + timedelta(days=i)).isoformat(), 10000 * math.exp(0.0002 * i))
-            for i in range(35)
-        ]
-        store = {"key": "sample-store", "label": "Sample Store"}
+        rates_a = [((start + timedelta(days=i)).isoformat(), 10000 + i) for i in range(35)]
+        rates_b = [((start + timedelta(days=i)).isoformat(), 11000 + i) for i in range(35)]
+        store_a = {"key": "sample-a", "label": "Sample A"}
+        store_b = {"key": "sample-b", "label": "Sample B"}
 
-        result = forecast.forecast_metal([(store, {}, rates)], [], "gold")
+        result = forecast.forecast_metal(
+            [(store_a, {}, rates_a), (store_b, {}, rates_b)], [], "gold"
+        )
 
         self.assertEqual(result["market_context"]["status"], "collecting")
-        self.assertEqual(result["stores"][0]["horizons"]["1"]["status"], "experimental")
-        self.assertEqual(result["stores"][0]["horizons"]["5"]["horizon_days"], 5)
+        self.assertEqual(result["stores_included"], 2)
+        self.assertEqual(result["current_rate"], 10534.0)
+        self.assertNotIn("stores", result)
+        self.assertEqual(result["horizons"]["1"]["status"], "experimental")
+        self.assertEqual(result["horizons"]["5"]["horizon_days"], 5)
 
     def test_withholds_forecast_when_store_history_is_stale(self):
         today = datetime.now(forecast.IST).date()
@@ -113,8 +117,9 @@ class ForecastTests(unittest.TestCase):
 
         result = forecast.forecast_metal([(store, {}, rates)], [], "gold")
 
-        self.assertEqual(result["stores"][0]["horizons"]["1"]["status"], "stale_history")
-        self.assertEqual(result["stores"][0]["horizons"]["5"]["status"], "stale_history")
+        self.assertEqual(result["status"], "stale_history")
+        self.assertEqual(result["horizons"]["1"]["status"], "stale_history")
+        self.assertEqual(result["horizons"]["5"]["status"], "stale_history")
 
 
 if __name__ == "__main__":

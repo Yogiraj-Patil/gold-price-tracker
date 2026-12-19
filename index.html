@@ -34,11 +34,6 @@
   .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
   .chartbox{position:relative;height:300px;margin-top:8px}
   .stale{color:var(--wait);font-size:.75rem}
-  .forecast-grid{display:grid;gap:12px;margin-top:12px}
-  .forecast-store{border:1px solid var(--line);border-radius:10px;padding:12px}
-  .forecast-store-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-  .forecast-store-name{font-weight:700}
-  .forecast-source{color:var(--muted);font-size:.78rem}
   .forecast-horizons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
   .forecast-horizon{border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}
   .forecast-horizon-title{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
@@ -62,9 +57,10 @@
   </div>
 
   <div class="card">
-    <b>Experimental short-term forecast</b>
+    <b id="forecastTitle">Experimental overall short-term forecast</b>
     <p class="muted" id="forecastStatus">Forecast unavailable until data is loaded.</p>
-    <div class="forecast-grid" id="forecastRows"></div>
+    <p class="muted" id="forecastConsensus"></p>
+    <div class="forecast-horizons" id="forecastRows"></div>
     <p class="muted">Probabilities and 80% ranges are experimental estimates, not guarantees or financial advice.</p>
   </div>
 
@@ -98,19 +94,31 @@ const money = (n, dp) => '₹' + Number(n).toLocaleString('en-IN', { minimumFrac
 let chart, summary, metal = 'gold';
 
 function renderForecast() {
-  const status = el('forecastStatus'), grid = el('forecastRows');
+  const status = el('forecastStatus'), consensus = el('forecastConsensus'), grid = el('forecastRows');
   grid.replaceChildren();
+  el('forecastTitle').textContent = `Overall ${METALS[metal].label} forecast`;
   const data = summary && summary.forecasts && summary.forecasts[metal];
   if (!data) {
     status.textContent = 'Forecast not available in this summary yet. Run the updated workflow to generate it.';
+    consensus.textContent = '';
     return;
   }
   const market = data.market_context || {};
-  status.textContent = market.status === 'stale'
-    ? `Market benchmark data is stale (${market.age_days} days old); forecasts use store history only.`
-    : market.status === 'available'
-    ? `Using store rates and spot/FX history (${market.days_collected} daily market samples).`
-    : `Market benchmarks are warming up (${market.days_collected || 0} daily samples); estimates currently rely on store-rate history.`;
+  if (data.status === 'stale_history') {
+    status.textContent = 'Forecast withheld because there are no fresh store rates.';
+  } else if (data.status === 'collecting_history') {
+    status.textContent = 'Collecting enough recent overall price history for a forecast.';
+  } else if (market.status === 'stale') {
+    status.textContent = `Market benchmarks are stale (${market.age_days} days old); using overall store-rate history only.`;
+  } else if (market.status === 'available') {
+    status.textContent = `Using overall store prices and spot/FX history (${market.days_collected} daily market samples).`;
+  } else {
+    status.textContent = `Market benchmarks are warming up (${market.days_collected || 0} daily samples); using overall store-rate history.`;
+  }
+  const storeLabels = Array.isArray(data.store_labels) ? data.store_labels : [];
+  consensus.textContent = data.current_rate === null || data.current_rate === undefined
+    ? (data.as_of ? `Last available overall rate: ${data.as_of}.` : '')
+    : `Median across ${data.stores_included} fresh store(s): ${money(data.current_rate, METALS[metal].dp)}/g · as of ${data.as_of}${storeLabels.length ? ` · ${storeLabels.join(', ')}` : ''}`;
   const backtestText = forecast => {
     const backtest = forecast && forecast.backtest;
     if (!backtest || backtest.samples < 8) return 'Backtest warming up';
@@ -133,7 +141,9 @@ function renderForecast() {
       section.appendChild(direction);
       const stale = document.createElement('div');
       stale.className = 'forecast-metric';
-      stale.textContent = `Latest store rate is from ${forecast.as_of}.`;
+      stale.textContent = forecast.as_of
+        ? `Latest store rate is from ${forecast.as_of}.`
+        : 'No recent store-rate history is available.';
       section.appendChild(stale);
     } else if (!forecast || forecast.status === 'collecting_history') {
       direction.textContent = 'Collecting history';
@@ -171,28 +181,8 @@ function renderForecast() {
     section.appendChild(validation);
     container.appendChild(section);
   };
-  data.stores.forEach(store => {
-    const article = document.createElement('article');
-    article.className = 'forecast-store';
-    const head = document.createElement('div');
-    head.className = 'forecast-store-head';
-    const name = document.createElement('div');
-    name.className = 'forecast-store-name';
-    name.textContent = store.label;
-    const source = document.createElement('div');
-    source.className = 'forecast-source';
-    const nextDay = store.horizons['1'];
-    source.textContent = nextDay && nextDay.model_source === 'store_and_market'
-      ? 'Store + spot/FX model' : 'Store-rate model';
-    head.append(name, source);
-    article.appendChild(head);
-    const horizons = document.createElement('div');
-    horizons.className = 'forecast-horizons';
-    addHorizon(horizons, 'Next day', store.horizons['1']);
-    addHorizon(horizons, 'Next 5 days', store.horizons['5']);
-    article.appendChild(horizons);
-    grid.appendChild(article);
-  });
+  addHorizon(grid, 'Next day', data.horizons['1']);
+  addHorizon(grid, 'Next 5 days', data.horizons['5']);
 }
 
 function pickMetal() {
