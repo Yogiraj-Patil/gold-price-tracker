@@ -1,6 +1,11 @@
+import csv
 import math
+import os
+import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import date, datetime, timedelta
+from io import StringIO
 from unittest.mock import patch
 
 import forecast
@@ -87,20 +92,46 @@ class ForecastTests(unittest.TestCase):
         self.assertEqual(snapshot["usd_inr"], 90)
         self.assertEqual(get_json.call_count, 3)
 
-    def test_forecast_payload_contains_store_horizons_and_market_warmup(self):
+    def test_market_collector_creates_history_on_first_run(self):
+        snapshot = {
+            "fetched_at": "2026-01-01 10:00:00",
+            "gold_usd_per_oz": 2400.0,
+            "gold_updated_at": "2026-01-01T00:00:00Z",
+            "silver_usd_per_oz": 30.0,
+            "silver_updated_at": "2026-01-01T00:00:00Z",
+            "usd_inr": 90.0,
+            "fx_updated_at": "Thu, 01 Jan 2026 00:00:00 +0000",
+        }
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = os.path.join(temp_dir, "market_history.csv")
+            with patch.object(fetch_market_data.stores, "MARKET_HISTORY_PATH", path), \
+                    patch.object(fetch_market_data, "fetch_snapshot", return_value=snapshot), \
+                    redirect_stdout(StringIO()):
+                fetch_market_data.main()
+
+            with open(path, newline="", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(float(rows[0]["usd_inr"]), 90.0)
+
+    def test_forecast_payload_is_overall_consensus_not_per_store(self):
         today = datetime.now(forecast.IST).date()
         start = today - timedelta(days=34)
-        rates = [
-            ((start + timedelta(days=i)).isoformat(), 10000 * math.exp(0.0002 * i))
-            for i in range(35)
-        ]
-        store = {"key": "sample-store", "label": "Sample Store"}
+        rates_a = [((start + timedelta(days=i)).isoformat(), 10000 + i) for i in range(35)]
+        rates_b = [((start + timedelta(days=i)).isoformat(), 11000 + i) for i in range(35)]
+        store_a = {"key": "sample-a", "label": "Sample A"}
+        store_b = {"key": "sample-b", "label": "Sample B"}
 
-        result = forecast.forecast_metal([(store, {}, rates)], [], "gold")
+        result = forecast.forecast_metal(
+            [(store_a, {}, rates_a), (store_b, {}, rates_b)], [], "gold"
+        )
 
         self.assertEqual(result["market_context"]["status"], "collecting")
-        self.assertEqual(result["stores"][0]["horizons"]["1"]["status"], "experimental")
-        self.assertEqual(result["stores"][0]["horizons"]["5"]["horizon_days"], 5)
+        self.assertEqual(result["stores_included"], 2)
+        self.assertEqual(result["current_rate"], 10534.0)
+        self.assertNotIn("stores", result)
+        self.assertEqual(result["horizons"]["1"]["status"], "experimental")
+        self.assertEqual(result["horizons"]["5"]["horizon_days"], 5)
 
     def test_withholds_forecast_when_store_history_is_stale(self):
         today = datetime.now(forecast.IST).date()
@@ -113,8 +144,9 @@ class ForecastTests(unittest.TestCase):
 
         result = forecast.forecast_metal([(store, {}, rates)], [], "gold")
 
-        self.assertEqual(result["stores"][0]["horizons"]["1"]["status"], "stale_history")
-        self.assertEqual(result["stores"][0]["horizons"]["5"]["status"], "stale_history")
+        self.assertEqual(result["status"], "stale_history")
+        self.assertEqual(result["horizons"]["1"]["status"], "stale_history")
+        self.assertEqual(result["horizons"]["5"]["status"], "stale_history")
 
 
 if __name__ == "__main__":
