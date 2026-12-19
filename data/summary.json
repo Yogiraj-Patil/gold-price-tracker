@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19 13:00:09",
+  "generated_at": "2026-12-19 13:38:05",
   "invest": 10000,
   "metal": "gold",
   "stores": [
@@ -555,7 +555,7 @@
   ],
   "rate_22k": 11640.0,
   "silver": {
-    "generated_at": "2026-12-19 13:00:09",
+    "generated_at": "2026-12-19 13:38:05",
     "invest": 5000,
     "metal": "silver",
     "stores": [
@@ -1072,8 +1072,8 @@
       "market_context": {
         "status": "collecting",
         "age_days": 0,
-        "days_collected": 1,
-        "latest_sample": "2026-12-19 13:00:09",
+        "days_collected": 4,
+        "latest_sample": "2026-12-19 13:38:05",
         "gold_spot_usd_per_oz": 3657.75,
         "silver_spot_usd_per_oz": 42.906502,
         "usd_inr": 92.470696,
@@ -1098,7 +1098,7 @@
           "range_80_low": 11436.81,
           "range_80_high": 11826.4,
           "model_source": "store_history",
-          "market_pairs": 0,
+          "market_pairs": 2,
           "history_days": 55,
           "backtest": {
             "samples": 42,
@@ -1117,7 +1117,7 @@
           "range_80_low": 11072.34,
           "range_80_high": 11933.52,
           "model_source": "store_history",
-          "market_pairs": 0,
+          "market_pairs": 2,
           "history_days": 55,
           "backtest": {
             "samples": 38,
@@ -1136,8 +1136,8 @@
       "market_context": {
         "status": "collecting",
         "age_days": 0,
-        "days_collected": 1,
-        "latest_sample": "2026-12-19 13:00:09",
+        "days_collected": 4,
+        "latest_sample": "2026-12-19 13:38:05",
         "gold_spot_usd_per_oz": 3657.75,
         "silver_spot_usd_per_oz": 42.906502,
         "usd_inr": 92.470696,
@@ -1162,7 +1162,7 @@
           "range_80_low": 146.81,
           "range_80_high": 155.88,
           "model_source": "store_history",
-          "market_pairs": 0,
+          "market_pairs": 2,
           "history_days": 54,
           "backtest": {
             "samples": 41,
@@ -1181,7 +1181,7 @@
           "range_80_low": 138.78,
           "range_80_high": 158.69,
           "model_source": "store_history",
-          "market_pairs": 0,
+          "market_pairs": 2,
           "history_days": 54,
           "backtest": {
             "samples": 37,
