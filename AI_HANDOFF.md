@@ -29,6 +29,8 @@ Naming convention for new stores: `<brand>-<area>`, lowercase, hyphens (e.g. `pn
 scraper/stores.json     <- THE ONLY FILE NEEDED TO ADD A STORE (data, no code)
 scraper/stores.py       loads stores.json; paths per store; SUMMARY_PATH
 scraper/fetch_rate.py   fetches every store, appends one row/day to each store's history.csv
+scraper/fetch_market_data.py records gold/silver USD spot and USD/INR snapshots
+scraper/forecast.py     overall 1-day and 5-day experimental direction forecasts
 scraper/analyze.py      per-store verdicts + cross-store summary (gold and silver) -> JSON
 scraper/notify.py       sends ONE combined message (HTML+text email with dashboard button / ntfy / Meta WhatsApp / CallMeBot)
 .github/workflows/gold.yml   Actions: install -> fetch -> analyze -> commit data -> notify
@@ -37,6 +39,7 @@ site.js, site.css       shared header/menu/title for all pages (edit site.js to 
 data/history.csv + data/verdict.json                 first store (legacy location)
 data/<store-dir>/history.csv + verdict.json          other stores (data_dir in stores.json)
 data/summary.json       everything the dashboard and notifier read (generated, committed)
+data/market_history.csv daily external spot/FX inputs for the experimental forecast
 README.md, WHATSAPP_SETUP.md   setup docs
 ```
 history.csv columns: `site_updated,fetched_at,rate_22k,rate_24k,grams_for_10k,rate_silver` (rates Rs/g;
@@ -44,7 +47,8 @@ history.csv columns: `site_updated,fetched_at,rate_22k,rate_24k,grams_for_10k,ra
 One row per day at least; a second row the same day is added only if gold or silver changed.
 
 Pipeline per run: `fetch_rate.py` (all stores; one store failing never blocks the others; exits 1 if any failed)
--> `analyze.py` -> commit `data/` -> `notify.py` (only on manual runs when all stores fetched successfully)
+-> `fetch_market_data.py` (best-effort external gold/silver spot and USD/INR snapshot)
+-> `analyze.py` -> commit `data/` -> `notify.py` (only on manual runs when all store fetches succeed)
 -> final step fails the run if any store failed to fetch.
 
 `summary.json` shape: top level = gold: `{generated_at, invest, metal, stores:[{key,label,note,rate,grams_for_10k,as_of,stale,verdict,reasons,days_of_data,history:[{date,rate}]}], ranking, verdict, best_store, best_label, rate, grams_for_10k, reasons, timing_basis}`; `silver` = same shape for silver (its `invest` is 5000).
@@ -54,6 +58,17 @@ days or >=1% below the 30-day average; WAIT = priciest 25% or >=1% above; else O
 last 5 days of a month. Cross-store: cheapest non-stale store (reading <= 2 days old) is recommended; timing is
 judged on the best price across stores using only days all stores share, falling back to the store with the longest
 history. Amounts: `INVEST` (gold) and `INVEST_SILVER` in `analyze.py`.
+
+Experimental forecast (`forecast.py`): one overall forecast per metal, based on the median daily rate across stores
+with fresh readings (<= 2 days old), not a separate prediction per store. It estimates 1-day and 5-day direction,
+probability, central rate, and an 80% range, and compares walk-forward error with an unchanged-price baseline.
+Spot/FX inputs are used only when there are at least 10 same-date daily returns shared by market data and the overall
+store-rate series, and market returns have measurable variance. This is 10 aligned changes, normally requiring at
+least 11 daily samples plus matching store history; four daily market rows provide at most three changes, and fewer
+aligned pairs. Until then the model deliberately uses store history alone. A stale store history (> 2 days) is
+withheld; forecasts are experimental, and failure to beat the unchanged baseline means no demonstrated predictive
+edge. The workflow's market-data collection step is best-effort; inspect its Actions log and `data/market_history.csv`
+when the dashboard says market inputs are warming up.
 
 ### Notifications (`scraper/notify.py`)
 One combined message per run (not one per store): headline verdict + cheapest store, each store's latest gold rate,
