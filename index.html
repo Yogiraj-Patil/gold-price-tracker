@@ -34,6 +34,20 @@
   .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
   .chartbox{position:relative;height:300px;margin-top:8px}
   .stale{color:var(--wait);font-size:.75rem}
+  .forecast-grid{display:grid;gap:12px;margin-top:12px}
+  .forecast-store{border:1px solid var(--line);border-radius:10px;padding:12px}
+  .forecast-store-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .forecast-store-name{font-weight:700}
+  .forecast-source{color:var(--muted);font-size:.78rem}
+  .forecast-horizons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+  .forecast-horizon{border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}
+  .forecast-horizon-title{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .forecast-direction{font-size:1.05rem;font-weight:800;margin:4px 0}
+  .forecast-up{color:var(--buy)}.forecast-down{color:var(--wait)}.forecast-uncertain{color:var(--ok)}
+  .forecast-probability{font-weight:600}
+  .forecast-metric{font-size:.85rem;margin-top:4px}
+  .forecast-validation{font-size:.75rem;color:var(--muted);margin-top:8px;border-top:1px solid var(--line);padding-top:7px}
+  @media(max-width:560px){.forecast-horizons{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main>
@@ -50,12 +64,7 @@
   <div class="card">
     <b>Experimental short-term forecast</b>
     <p class="muted" id="forecastStatus">Forecast unavailable until data is loaded.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th>Store</th><th>Next day</th><th>Next 5 days</th><th>Model validation</th></tr></thead>
-        <tbody id="forecastRows"></tbody>
-      </table>
-    </div>
+    <div class="forecast-grid" id="forecastRows"></div>
     <p class="muted">Probabilities and 80% ranges are experimental estimates, not guarantees or financial advice.</p>
   </div>
 
@@ -89,8 +98,8 @@ const money = (n, dp) => '₹' + Number(n).toLocaleString('en-IN', { minimumFrac
 let chart, summary, metal = 'gold';
 
 function renderForecast() {
-  const status = el('forecastStatus'), tbody = el('forecastRows');
-  tbody.replaceChildren();
+  const status = el('forecastStatus'), grid = el('forecastRows');
+  grid.replaceChildren();
   const data = summary && summary.forecasts && summary.forecasts[metal];
   if (!data) {
     status.textContent = 'Forecast not available in this summary yet. Run the updated workflow to generate it.';
@@ -102,35 +111,87 @@ function renderForecast() {
     : market.status === 'available'
     ? `Using store rates and spot/FX history (${market.days_collected} daily market samples).`
     : `Market benchmarks are warming up (${market.days_collected || 0} daily samples); estimates currently rely on store-rate history.`;
-  const describe = forecast => {
-    if (forecast && forecast.status === 'stale_history') return `Withheld: store rate is stale (as of ${forecast.as_of})`;
-    if (!forecast || forecast.status === 'collecting_history') return 'Collecting store history';
-    const direction = forecast.direction === 'up' ? 'Leaning up'
-      : forecast.direction === 'down' ? 'Leaning down' : 'Uncertain';
-    return `${direction} · ${forecast.probability_up_pct}% chance up · center ${money(forecast.expected_rate, METALS[metal].dp)}/g · 80% ${money(forecast.range_80_low, METALS[metal].dp)}–${money(forecast.range_80_high, METALS[metal].dp)}`;
+  const backtestText = forecast => {
+    const backtest = forecast && forecast.backtest;
+    if (!backtest || backtest.samples < 8) return 'Backtest warming up';
+    return backtest.beats_unchanged
+      ? `Beat unchanged-price baseline by ${backtest.skill_pct}% (${backtest.samples} tests)`
+      : `No demonstrated edge vs unchanged price (${backtest.samples} tests)`;
+  };
+  const addHorizon = (container, title, forecast) => {
+    const section = document.createElement('section');
+    section.className = 'forecast-horizon';
+    const heading = document.createElement('div');
+    heading.className = 'forecast-horizon-title';
+    heading.textContent = title;
+    section.appendChild(heading);
+
+    const direction = document.createElement('div');
+    direction.className = 'forecast-direction';
+    if (forecast && forecast.status === 'stale_history') {
+      direction.textContent = 'Forecast withheld';
+      section.appendChild(direction);
+      const stale = document.createElement('div');
+      stale.className = 'forecast-metric';
+      stale.textContent = `Latest store rate is from ${forecast.as_of}.`;
+      section.appendChild(stale);
+    } else if (!forecast || forecast.status === 'collecting_history') {
+      direction.textContent = 'Collecting history';
+      section.appendChild(direction);
+      const collecting = document.createElement('div');
+      collecting.className = 'forecast-metric';
+      collecting.textContent = 'More recent store-rate observations are needed.';
+      section.appendChild(collecting);
+    } else {
+      direction.textContent = forecast.direction === 'up' ? 'Leaning up'
+        : forecast.direction === 'down' ? 'Leaning down' : 'Uncertain';
+      direction.classList.add(forecast.direction === 'up' ? 'forecast-up'
+        : forecast.direction === 'down' ? 'forecast-down' : 'forecast-uncertain');
+      section.appendChild(direction);
+
+      const probability = document.createElement('div');
+      probability.className = 'forecast-probability';
+      probability.textContent = `${forecast.probability_up_pct}% chance of increase`;
+      section.appendChild(probability);
+
+      const center = document.createElement('div');
+      center.className = 'forecast-metric';
+      center.textContent = `Model center: ${money(forecast.expected_rate, METALS[metal].dp)}/g`;
+      section.appendChild(center);
+
+      const range = document.createElement('div');
+      range.className = 'forecast-metric';
+      range.textContent = `80% range: ${money(forecast.range_80_low, METALS[metal].dp)}–${money(forecast.range_80_high, METALS[metal].dp)}/g`;
+      section.appendChild(range);
+    }
+
+    const validation = document.createElement('div');
+    validation.className = 'forecast-validation';
+    validation.textContent = backtestText(forecast);
+    section.appendChild(validation);
+    container.appendChild(section);
   };
   data.stores.forEach(store => {
-    const tr = document.createElement('tr');
-    const label = document.createElement('td');
-    label.textContent = store.label;
-    tr.appendChild(label);
-    ['1', '5'].forEach(horizon => {
-      const td = document.createElement('td');
-      td.textContent = describe(store.horizons[horizon]);
-      tr.appendChild(td);
-    });
-    const validation = document.createElement('td');
-    validation.textContent = ['1-day', '5-day'].map((label, index) => {
-      const forecast = store.horizons[index === 0 ? '1' : '5'];
-      if (forecast && forecast.status === 'stale_history') return `${label}: stale history`;
-      const backtest = forecast && forecast.backtest;
-      if (!backtest || backtest.samples < 8) return `${label}: backtest warming up`;
-      return backtest.beats_unchanged
-        ? `${label}: beat unchanged by ${backtest.skill_pct}% MAE`
-        : `${label}: no edge over unchanged`;
-    }).join('; ');
-    tr.appendChild(validation);
-    tbody.appendChild(tr);
+    const article = document.createElement('article');
+    article.className = 'forecast-store';
+    const head = document.createElement('div');
+    head.className = 'forecast-store-head';
+    const name = document.createElement('div');
+    name.className = 'forecast-store-name';
+    name.textContent = store.label;
+    const source = document.createElement('div');
+    source.className = 'forecast-source';
+    const nextDay = store.horizons['1'];
+    source.textContent = nextDay && nextDay.model_source === 'store_and_market'
+      ? 'Store + spot/FX model' : 'Store-rate model';
+    head.append(name, source);
+    article.appendChild(head);
+    const horizons = document.createElement('div');
+    horizons.className = 'forecast-horizons';
+    addHorizon(horizons, 'Next day', store.horizons['1']);
+    addHorizon(horizons, 'Next 5 days', store.horizons['5']);
+    article.appendChild(horizons);
+    grid.appendChild(article);
   });
 }
 
