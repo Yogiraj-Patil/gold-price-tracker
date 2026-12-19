@@ -1,6 +1,11 @@
+import csv
 import math
+import os
+import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import date, datetime, timedelta
+from io import StringIO
 from unittest.mock import patch
 
 import forecast
@@ -86,6 +91,28 @@ class ForecastTests(unittest.TestCase):
         self.assertEqual(snapshot["silver_usd_per_oz"], 30)
         self.assertEqual(snapshot["usd_inr"], 90)
         self.assertEqual(get_json.call_count, 3)
+
+    def test_market_collector_creates_history_on_first_run(self):
+        snapshot = {
+            "fetched_at": "2026-01-01 10:00:00",
+            "gold_usd_per_oz": 2400.0,
+            "gold_updated_at": "2026-01-01T00:00:00Z",
+            "silver_usd_per_oz": 30.0,
+            "silver_updated_at": "2026-01-01T00:00:00Z",
+            "usd_inr": 90.0,
+            "fx_updated_at": "Thu, 01 Jan 2026 00:00:00 +0000",
+        }
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = os.path.join(temp_dir, "market_history.csv")
+            with patch.object(fetch_market_data.stores, "MARKET_HISTORY_PATH", path), \
+                    patch.object(fetch_market_data, "fetch_snapshot", return_value=snapshot), \
+                    redirect_stdout(StringIO()):
+                fetch_market_data.main()
+
+            with open(path, newline="", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(float(rows[0]["usd_inr"]), 90.0)
 
     def test_forecast_payload_is_overall_consensus_not_per_store(self):
         today = datetime.now(forecast.IST).date()

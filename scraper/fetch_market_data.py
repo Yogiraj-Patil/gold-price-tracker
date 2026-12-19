@@ -60,8 +60,10 @@ def main():
     snapshot = fetch_snapshot()
     path = stores.MARKET_HISTORY_PATH
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f)) if os.path.exists(path) else []
+    rows = []
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
     rows.append(snapshot)
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS)
