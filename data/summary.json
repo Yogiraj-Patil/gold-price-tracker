@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21 11:30:50",
+  "generated_at": "2026-12-21 18:24:52",
   "invest": 10000,
   "metal": "gold",
   "stores": [
@@ -570,7 +570,7 @@
   ],
   "rate_22k": 11621.0,
   "silver": {
-    "generated_at": "2026-12-21 11:30:50",
+    "generated_at": "2026-12-21 18:24:52",
     "invest": 5000,
     "metal": "silver",
     "stores": [
@@ -1104,12 +1104,12 @@
         "status": "collecting",
         "age_days": 0,
         "days_collected": 6,
-        "latest_sample": "2026-12-21 11:30:50",
-        "gold_spot_usd_per_oz": 3659.51001,
-        "silver_spot_usd_per_oz": 43.080002,
+        "latest_sample": "2026-12-21 18:24:52",
+        "gold_spot_usd_per_oz": 3634.280029,
+        "silver_spot_usd_per_oz": 42.631001,
         "usd_inr": 92.585127,
-        "gold_22k_benchmark_inr_per_g": 9985.42760276946,
-        "silver_benchmark_inr_per_g": 128.23542146035115
+        "gold_22k_benchmark_inr_per_g": 9916.58446584503,
+        "silver_benchmark_inr_per_g": 126.89888873523383
       },
       "status": "experimental",
       "store_labels": [
@@ -1168,12 +1168,12 @@
         "status": "collecting",
         "age_days": 0,
         "days_collected": 6,
-        "latest_sample": "2026-12-21 11:30:50",
-        "gold_spot_usd_per_oz": 3659.51001,
-        "silver_spot_usd_per_oz": 43.080002,
+        "latest_sample": "2026-12-21 18:24:52",
+        "gold_spot_usd_per_oz": 3634.280029,
+        "silver_spot_usd_per_oz": 42.631001,
         "usd_inr": 92.585127,
-        "gold_22k_benchmark_inr_per_g": 9985.42760276946,
-        "silver_benchmark_inr_per_g": 128.23542146035115
+        "gold_22k_benchmark_inr_per_g": 9916.58446584503,
+        "silver_benchmark_inr_per_g": 126.89888873523383
       },
       "status": "experimental",
       "store_labels": [
