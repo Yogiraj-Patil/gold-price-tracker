@@ -1,22 +1,22 @@
 {
-  "as_of": "2026-12-22",
-  "rate_22k": 11505.0,
-  "rate": 11505.0,
-  "grams_for_10k": 0.8692,
-  "days_of_data": 59,
+  "as_of": "2026-12-23",
+  "rate_22k": 11528.0,
+  "rate": 11528.0,
+  "grams_for_10k": 0.8675,
+  "days_of_data": 60,
   "invest": 10000,
   "verdict": "BUY NOW",
   "reasons": [
     "Today is one of the cheaper days of the last month.",
-    "Today ₹11,505/g -> ₹10,000 buys 0.869 g (30-day average buys 0.854 g, best 0.881 g, worst 0.828 g).",
-    "Rate is 1.8% below the 30-day average (₹11,714).",
-    "Cheapest-rank: 5 of 30 days (1 = cheapest).",
-    "Down 1.00% vs previous day (₹11,621).",
-    "Rate has fallen 2 days in a row."
+    "Today ₹11,528/g -> ₹10,000 buys 0.867 g (30-day average buys 0.853 g, best 0.881 g, worst 0.828 g).",
+    "Rate is 1.6% below the 30-day average (₹11,717).",
+    "Cheapest-rank: 6 of 30 days (1 = cheapest).",
+    "Up 0.20% vs previous day (₹11,505).",
+    "Vs 60-day average: -6.0%."
   ],
-  "avg_30d": 11713.8,
-  "pct_vs_avg": -1.78,
-  "rank_30d": 5,
+  "avg_30d": 11716.7,
+  "pct_vs_avg": -1.61,
+  "rank_30d": 6,
   "window": 30,
   "store": "chandukaka-alandi",
   "store_label": "Chandukaka Alandi",
@@ -256,25 +256,31 @@
     {
       "date": "2026-12-22",
       "rate": 11505.0
+    },
+    {
+      "date": "2026-12-23",
+      "rate": 11528.0
     }
   ],
   "silver": {
-    "as_of": "2026-12-22",
-    "rate_silver": 149.0,
-    "rate": 149.0,
-    "grams_for_10k": 33.557,
-    "days_of_data": 59,
+    "as_of": "2026-12-23",
+    "rate_silver": 148.0,
+    "rate": 148.0,
+    "grams_for_10k": 33.7838,
+    "days_of_data": 60,
     "invest": 5000,
     "verdict": "BUY NOW",
     "reasons": [
       "Today is one of the cheaper days of the last month.",
-      "Today ₹149/g -> ₹5,000 buys 33.557 g (30-day average buys 31.847 g, best 33.557 g, worst 30.303 g).",
-      "Rate is 5.1% below the 30-day average (₹157).",
+      "Today ₹148/g -> ₹5,000 buys 33.784 g (30-day average buys 31.888 g, best 33.784 g, worst 30.303 g).",
+      "Rate is 5.6% below the 30-day average (₹157).",
       "Cheapest-rank: 1 of 30 days (1 = cheapest).",
-      "Down 1.97% vs previous day (₹152)."
+      "Down 0.67% vs previous day (₹149).",
+      "Rate has fallen 2 days in a row.",
+      "Vs 60-day average: -13.3%."
     ],
-    "avg_30d": 157.0,
-    "pct_vs_avg": -5.1,
+    "avg_30d": 156.8,
+    "pct_vs_avg": -5.61,
     "rank_30d": 1,
     "window": 30,
     "history": [
@@ -513,6 +519,10 @@
       {
         "date": "2026-12-22",
         "rate": 149.0
+      },
+      {
+        "date": "2026-12-23",
+        "rate": 148.0
       }
     ]
   }
