@@ -1,23 +1,23 @@
 {
   "as_of": "2026-12-24",
-  "rate_22k": 11621.0,
-  "rate": 11621.0,
-  "grams_for_10k": 0.8605,
+  "rate_22k": 11667.0,
+  "rate": 11667.0,
+  "grams_for_10k": 0.8571,
   "days_of_data": 61,
   "invest": 10000,
-  "verdict": "BUY NOW",
+  "verdict": "OK",
   "reasons": [
-    "Today is one of the cheaper days of the last month.",
-    "Today ₹11,621/g -> ₹10,000 buys 0.861 g (30-day average buys 0.853 g, best 0.881 g, worst 0.828 g).",
-    "Rate is 0.9% below the 30-day average (₹11,723).",
-    "Cheapest-rank: 7 of 30 days (1 = cheapest).",
-    "Up 0.81% vs previous day (₹11,528).",
+    "Today is a middle-of-the-road price: not cheap, not expensive.",
+    "Today ₹11,667/g -> ₹10,000 buys 0.857 g (30-day average buys 0.853 g, best 0.881 g, worst 0.828 g).",
+    "Rate is 0.5% below the 30-day average (₹11,724).",
+    "Cheapest-rank: 12 of 30 days (1 = cheapest).",
+    "Up 1.21% vs previous day (₹11,528).",
     "Rate has risen 2 days in a row.",
-    "Vs 61-day average: -5.2%."
+    "Vs 61-day average: -4.8%."
   ],
-  "avg_30d": 11722.7,
-  "pct_vs_avg": -0.87,
-  "rank_30d": 7,
+  "avg_30d": 11724.23,
+  "pct_vs_avg": -0.49,
+  "rank_30d": 12,
   "window": 30,
   "store": "chandukaka-alandi",
   "store_label": "Chandukaka Alandi",
@@ -264,28 +264,28 @@
     },
     {
       "date": "2026-12-24",
-      "rate": 11621.0
+      "rate": 11667.0
     }
   ],
   "silver": {
     "as_of": "2026-12-24",
-    "rate_silver": 150.0,
-    "rate": 150.0,
-    "grams_for_10k": 33.3333,
+    "rate_silver": 153.0,
+    "rate": 153.0,
+    "grams_for_10k": 32.6797,
     "days_of_data": 61,
     "invest": 5000,
     "verdict": "BUY NOW",
     "reasons": [
       "Today is one of the cheaper days of the last month.",
-      "Today ₹150/g -> ₹5,000 buys 33.333 g (30-day average buys 31.915 g, best 33.784 g, worst 30.303 g).",
-      "Rate is 4.3% below the 30-day average (₹157).",
-      "Cheapest-rank: 3 of 30 days (1 = cheapest).",
-      "Up 1.35% vs previous day (₹148).",
-      "Vs 61-day average: -12.0%."
+      "Today ₹153/g -> ₹5,000 buys 32.680 g (30-day average buys 31.895 g, best 33.784 g, worst 30.303 g).",
+      "Rate is 2.4% below the 30-day average (₹157).",
+      "Cheapest-rank: 9 of 30 days (1 = cheapest).",
+      "Up 3.38% vs previous day (₹148).",
+      "Vs 61-day average: -10.2%."
     ],
-    "avg_30d": 156.67,
-    "pct_vs_avg": -4.26,
-    "rank_30d": 3,
+    "avg_30d": 156.77,
+    "pct_vs_avg": -2.4,
+    "rank_30d": 9,
     "window": 30,
     "history": [
       {
@@ -530,7 +530,7 @@
       },
       {
         "date": "2026-12-24",
-        "rate": 150.0
+        "rate": 153.0
       }
     ]
   }
