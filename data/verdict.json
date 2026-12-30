@@ -1,22 +1,22 @@
 {
   "as_of": "2026-12-30",
-  "rate_22k": 11476.0,
-  "rate": 11476.0,
-  "grams_for_10k": 0.8714,
+  "rate_22k": 11457.0,
+  "rate": 11457.0,
+  "grams_for_10k": 0.8728,
   "days_of_data": 77,
   "invest": 10000,
   "verdict": "BUY NOW",
   "reasons": [
     "Today is one of the cheaper days of the last month.",
-    "Today ₹11,476/g -> ₹10,000 buys 0.871 g (30-day average buys 0.852 g, best 0.871 g, worst 0.827 g).",
-    "Rate is 2.2% below the 30-day average (₹11,740).",
+    "Today ₹11,457/g -> ₹10,000 buys 0.873 g (30-day average buys 0.852 g, best 0.873 g, worst 0.827 g).",
+    "Rate is 2.4% below the 30-day average (₹11,739).",
     "Cheapest-rank: 1 of 30 days (1 = cheapest).",
-    "Down 0.96% vs previous day (₹11,587).",
+    "Down 1.12% vs previous day (₹11,587).",
     "Rate has fallen 3 days in a row.",
-    "Vs 77-day average: -7.1%."
+    "Vs 77-day average: -7.3%."
   ],
-  "avg_30d": 11739.53,
-  "pct_vs_avg": -2.24,
+  "avg_30d": 11738.9,
+  "pct_vs_avg": -2.4,
   "rank_30d": 1,
   "window": 30,
   "store": "chandukaka-chandannagar",
@@ -328,7 +328,7 @@
     },
     {
       "date": "2026-12-30",
-      "rate": 11476.0
+      "rate": 11457.0
     }
   ],
   "silver": {
