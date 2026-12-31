@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31 18:31:34",
+  "generated_at": "2027-01-01 00:25:48",
   "invest": 10000,
   "metal": "gold",
   "stores": [
@@ -9,18 +9,17 @@
       "note": "",
       "rate": 11466.0,
       "grams_for_10k": 0.8721,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "stale": false,
       "verdict": "BUY NOW",
       "reasons": [
         "Today is one of the cheaper days of the last month.",
         "Today ₹11,466/g -> ₹10,000 buys 0.872 g (30-day average buys 0.852 g, best 0.873 g, worst 0.827 g).",
-        "Rate is 2.3% below the 30-day average (₹11,737).",
+        "Rate is 2.3% below the 30-day average (₹11,733).",
         "Cheapest-rank: 2 of 30 days (1 = cheapest).",
-        "Up 0.08% vs previous day (₹11,457).",
-        "Vs 78-day average: -7.1%."
+        "Vs 79-day average: -7.0%."
       ],
-      "days_of_data": 78,
+      "days_of_data": 79,
       "history": [
         {
           "date": "2026-10-14",
@@ -333,6 +332,10 @@
         {
           "date": "2026-12-31",
           "rate": 11466.0
+        },
+        {
+          "date": "2027-01-01",
+          "rate": 11466.0
         }
       ]
     },
@@ -342,18 +345,17 @@
       "note": "Rates are labelled 'applicable for online purchase only'",
       "rate": 11519.0,
       "grams_for_10k": 0.8681,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "stale": false,
       "verdict": "BUY NOW",
       "reasons": [
         "Today is one of the cheaper days of the last month.",
         "Today ₹11,519/g -> ₹10,000 buys 0.868 g (30-day average buys 0.853 g, best 0.870 g, worst 0.828 g).",
-        "Rate is 1.7% below the 30-day average (₹11,723).",
+        "Rate is 1.7% below the 30-day average (₹11,719).",
         "Cheapest-rank: 4 of 30 days (1 = cheapest).",
-        "Up 0.24% vs previous day (₹11,491).",
-        "Vs 68-day average: -5.5%."
+        "Vs 69-day average: -5.4%."
       ],
-      "days_of_data": 68,
+      "days_of_data": 69,
       "history": [
         {
           "date": "2026-10-23",
@@ -626,6 +628,10 @@
         {
           "date": "2026-12-31",
           "rate": 11519.0
+        },
+        {
+          "date": "2027-01-01",
+          "rate": 11519.0
         }
       ]
     }
@@ -635,7 +641,7 @@
     "chandukaka-alandi"
   ],
   "verdict": "BUY NOW",
-  "timing_basis": "best price across 2 store(s), 67 days of common history",
+  "timing_basis": "best price across 2 store(s), 68 days of common history",
   "best_store": "chandukaka-chandannagar",
   "best_label": "Chandukaka Chandannagar",
   "rate": 11466.0,
@@ -643,15 +649,15 @@
   "reasons": [
     "Cheapest today: Chandukaka Chandannagar at ₹11,466/g -> ₹10,000 buys 0.872 g.",
     "Chandukaka Alandi is ₹53/g (0.46%) dearer: the same ₹10,000 of gold costs ₹46 more there (0.0040 g less for the same money).",
-    "Timing is judged on the best price across 2 store(s), 67 days of common history:",
+    "Timing is judged on the best price across 2 store(s), 68 days of common history:",
     "Today is one of the cheaper days of the last month.",
     "Today ₹11,466/g -> ₹10,000 buys 0.872 g (30-day average buys 0.854 g, best 0.873 g, worst 0.828 g).",
-    "Rate is 2.1% below the 30-day average (₹11,711).",
+    "Rate is 2.0% below the 30-day average (₹11,706).",
     "Cheapest-rank: 2 of 30 days (1 = cheapest)."
   ],
   "rate_22k": 11466.0,
   "silver": {
-    "generated_at": "2026-12-31 18:31:34",
+    "generated_at": "2027-01-01 00:25:48",
     "invest": 5000,
     "metal": "silver",
     "stores": [
@@ -661,18 +667,17 @@
         "note": "",
         "rate": 150.0,
         "grams_for_10k": 33.3333,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "stale": false,
         "verdict": "BUY NOW",
         "reasons": [
           "Today is one of the cheaper days of the last month.",
-          "Today ₹150/g -> ₹5,000 buys 33.333 g (30-day average buys 32.376 g, best 33.784 g, worst 30.303 g).",
-          "Rate is 2.9% below the 30-day average (₹154).",
+          "Today ₹150/g -> ₹5,000 buys 33.333 g (30-day average buys 32.418 g, best 33.784 g, worst 30.303 g).",
+          "Rate is 2.7% below the 30-day average (₹154).",
           "Cheapest-rank: 4 of 30 days (1 = cheapest).",
-          "Up 1.35% vs previous day (₹148).",
-          "Vs 68-day average: -10.2%."
+          "Vs 69-day average: -10.1%."
         ],
-        "days_of_data": 68,
+        "days_of_data": 69,
         "history": [
           {
             "date": "2026-10-24",
@@ -945,6 +950,10 @@
           {
             "date": "2026-12-31",
             "rate": 150.0
+          },
+          {
+            "date": "2027-01-01",
+            "rate": 150.0
           }
         ]
       },
@@ -954,17 +963,17 @@
         "note": "Rates are labelled 'applicable for online purchase only'",
         "rate": 150.0,
         "grams_for_10k": 33.3333,
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "stale": false,
         "verdict": "BUY NOW",
         "reasons": [
           "Today is one of the cheaper days of the last month.",
-          "Today ₹150/g -> ₹5,000 buys 33.333 g (30-day average buys 32.189 g, best 33.784 g, worst 30.303 g).",
-          "Rate is 3.4% below the 30-day average (₹155).",
+          "Today ₹150/g -> ₹5,000 buys 33.333 g (30-day average buys 32.244 g, best 33.784 g, worst 30.303 g).",
+          "Rate is 3.3% below the 30-day average (₹155).",
           "Cheapest-rank: 3 of 30 days (1 = cheapest).",
-          "Vs 68-day average: -10.9%."
+          "Vs 69-day average: -10.8%."
         ],
-        "days_of_data": 68,
+        "days_of_data": 69,
         "history": [
           {
             "date": "2026-10-23",
@@ -1237,6 +1246,10 @@
           {
             "date": "2026-12-31",
             "rate": 150.0
+          },
+          {
+            "date": "2027-01-01",
+            "rate": 150.0
           }
         ]
       }
@@ -1246,7 +1259,7 @@
       "chandukaka-alandi"
     ],
     "verdict": "BUY NOW",
-    "timing_basis": "best price across 2 store(s), 66 days of common history",
+    "timing_basis": "best price across 2 store(s), 67 days of common history",
     "best_store": "chandukaka-chandannagar",
     "best_label": "Chandukaka Chandannagar",
     "rate": 150.0,
@@ -1254,10 +1267,10 @@
     "reasons": [
       "Cheapest today: Chandukaka Chandannagar at ₹150.00/g -> ₹5,000 buys 33.333 g.",
       "Chandukaka Alandi has the same rate.",
-      "Timing is judged on the best price across 2 store(s), 66 days of common history:",
+      "Timing is judged on the best price across 2 store(s), 67 days of common history:",
       "Today is one of the cheaper days of the last month.",
-      "Today ₹150/g -> ₹5,000 buys 33.333 g (30-day average buys 32.335 g, best 33.784 g, worst 30.303 g).",
-      "Rate is 3.0% below the 30-day average (₹155).",
+      "Today ₹150/g -> ₹5,000 buys 33.333 g (30-day average buys 32.390 g, best 33.784 g, worst 30.303 g).",
+      "Rate is 2.8% below the 30-day average (₹154).",
       "Cheapest-rank: 4 of 30 days (1 = cheapest)."
     ]
   },
@@ -1267,13 +1280,13 @@
       "market_context": {
         "status": "available",
         "age_days": 0,
-        "days_collected": 16,
-        "latest_sample": "2026-12-31 18:31:34",
-        "gold_spot_usd_per_oz": 3551.379883,
-        "silver_spot_usd_per_oz": 42.023499,
+        "days_collected": 17,
+        "latest_sample": "2027-01-01 00:25:47",
+        "gold_spot_usd_per_oz": 3578.419922,
+        "silver_spot_usd_per_oz": 42.388,
         "usd_inr": 93.766649,
-        "gold_22k_benchmark_inr_per_g": 9814.044595019206,
-        "silver_benchmark_inr_per_g": 126.68688795861084
+        "gold_22k_benchmark_inr_per_g": 9888.768267884323,
+        "silver_benchmark_inr_per_g": 127.7857373749291
       },
       "status": "experimental",
       "store_labels": [
@@ -1281,25 +1294,25 @@
         "Chandukaka Alandi"
       ],
       "stores_included": 2,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "current_rate": 11492.5,
       "horizons": {
         "1": {
           "status": "experimental",
           "horizon_days": 1,
           "direction": "down",
-          "probability_up_pct": 38,
-          "expected_rate": 11466.52,
-          "range_80_low": 11362.08,
-          "range_80_high": 11571.91,
+          "probability_up_pct": 41,
+          "expected_rate": 11474.57,
+          "range_80_low": 11376.29,
+          "range_80_high": 11573.7,
           "model_source": "store_and_market",
-          "market_pairs": 14,
-          "history_days": 67,
+          "market_pairs": 15,
+          "history_days": 68,
           "backtest": {
-            "samples": 54,
-            "model_mae_pct": 1.056,
-            "unchanged_mae_pct": 0.923,
-            "skill_pct": -14.3,
+            "samples": 55,
+            "model_mae_pct": 1.041,
+            "unchanged_mae_pct": 0.907,
+            "skill_pct": -14.8,
             "beats_unchanged": false
           }
         },
@@ -1307,18 +1320,18 @@
           "status": "experimental",
           "horizon_days": 5,
           "direction": "down",
-          "probability_up_pct": 24,
-          "expected_rate": 11363.18,
-          "range_80_low": 11133.06,
-          "range_80_high": 11598.05,
+          "probability_up_pct": 30,
+          "expected_rate": 11403.14,
+          "range_80_low": 11185.9,
+          "range_80_high": 11624.6,
           "model_source": "store_and_market",
-          "market_pairs": 14,
-          "history_days": 67,
+          "market_pairs": 15,
+          "history_days": 68,
           "backtest": {
-            "samples": 50,
-            "model_mae_pct": 2.927,
-            "unchanged_mae_pct": 2.353,
-            "skill_pct": -24.4,
+            "samples": 51,
+            "model_mae_pct": 2.922,
+            "unchanged_mae_pct": 2.332,
+            "skill_pct": -25.3,
             "beats_unchanged": false
           }
         }
@@ -1331,13 +1344,13 @@
       "market_context": {
         "status": "available",
         "age_days": 0,
-        "days_collected": 16,
-        "latest_sample": "2026-12-31 18:31:34",
-        "gold_spot_usd_per_oz": 3551.379883,
-        "silver_spot_usd_per_oz": 42.023499,
+        "days_collected": 17,
+        "latest_sample": "2027-01-01 00:25:47",
+        "gold_spot_usd_per_oz": 3578.419922,
+        "silver_spot_usd_per_oz": 42.388,
         "usd_inr": 93.766649,
-        "gold_22k_benchmark_inr_per_g": 9814.044595019206,
-        "silver_benchmark_inr_per_g": 126.68688795861084
+        "gold_22k_benchmark_inr_per_g": 9888.768267884323,
+        "silver_benchmark_inr_per_g": 127.7857373749291
       },
       "status": "experimental",
       "store_labels": [
@@ -1345,44 +1358,44 @@
         "Chandukaka Alandi"
       ],
       "stores_included": 2,
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "current_rate": 150.0,
       "horizons": {
         "1": {
           "status": "experimental",
           "horizon_days": 1,
           "direction": "uncertain",
-          "probability_up_pct": 47,
-          "expected_rate": 149.85,
-          "range_80_low": 147.41,
+          "probability_up_pct": 49,
+          "expected_rate": 149.94,
+          "range_80_low": 147.58,
           "range_80_high": 152.33,
           "model_source": "store_and_market",
-          "market_pairs": 14,
-          "history_days": 66,
+          "market_pairs": 15,
+          "history_days": 67,
           "backtest": {
-            "samples": 53,
-            "model_mae_pct": 1.738,
-            "unchanged_mae_pct": 1.536,
-            "skill_pct": -13.2,
+            "samples": 54,
+            "model_mae_pct": 1.707,
+            "unchanged_mae_pct": 1.507,
+            "skill_pct": -13.3,
             "beats_unchanged": false
           }
         },
         "5": {
           "status": "experimental",
           "horizon_days": 5,
-          "direction": "down",
-          "probability_up_pct": 43,
-          "expected_rate": 149.25,
-          "range_80_low": 143.87,
-          "range_80_high": 154.84,
+          "direction": "uncertain",
+          "probability_up_pct": 47,
+          "expected_rate": 149.69,
+          "range_80_low": 144.48,
+          "range_80_high": 155.09,
           "model_source": "store_and_market",
-          "market_pairs": 14,
-          "history_days": 66,
+          "market_pairs": 15,
+          "history_days": 67,
           "backtest": {
-            "samples": 49,
-            "model_mae_pct": 4.556,
-            "unchanged_mae_pct": 3.787,
-            "skill_pct": -20.3,
+            "samples": 50,
+            "model_mae_pct": 4.526,
+            "unchanged_mae_pct": 3.732,
+            "skill_pct": -21.3,
             "beats_unchanged": false
           }
         }
