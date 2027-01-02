@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02 11:30:52",
+  "generated_at": "2027-01-02 17:38:53",
   "invest": 10000,
   "metal": "gold",
   "stores": [
@@ -669,7 +669,7 @@
   ],
   "rate_22k": 11556.0,
   "silver": {
-    "generated_at": "2027-01-02 11:30:52",
+    "generated_at": "2027-01-02 17:38:53",
     "invest": 5000,
     "metal": "silver",
     "stores": [
@@ -1303,7 +1303,7 @@
         "status": "available",
         "age_days": 0,
         "days_collected": 18,
-        "latest_sample": "2027-01-02 11:30:52",
+        "latest_sample": "2027-01-02 17:38:53",
         "gold_spot_usd_per_oz": 3577.629883,
         "silver_spot_usd_per_oz": 42.261501,
         "usd_inr": 93.671708,
@@ -1367,7 +1367,7 @@
         "status": "available",
         "age_days": 0,
         "days_collected": 18,
-        "latest_sample": "2027-01-02 11:30:52",
+        "latest_sample": "2027-01-02 17:38:53",
         "gold_spot_usd_per_oz": 3577.629883,
         "silver_spot_usd_per_oz": 42.261501,
         "usd_inr": 93.671708,
