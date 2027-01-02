@@ -1,21 +1,23 @@
 {
   "as_of": "2027-01-02",
-  "rate_22k": 11538.0,
-  "rate": 11538.0,
-  "grams_for_10k": 0.8667,
+  "rate_22k": 11556.0,
+  "rate": 11556.0,
+  "grams_for_10k": 0.8654,
   "days_of_data": 70,
   "invest": 10000,
   "verdict": "BUY NOW",
   "reasons": [
     "Today is one of the cheaper days of the last month.",
-    "Today ₹11,538/g -> ₹10,000 buys 0.867 g (30-day average buys 0.853 g, best 0.870 g, worst 0.828 g).",
-    "Rate is 1.6% below the 30-day average (₹11,721).",
-    "Cheapest-rank: 5 of 30 days (1 = cheapest).",
-    "Vs 70-day average: -5.2%."
+    "Today ₹11,556/g -> ₹10,000 buys 0.865 g (30-day average buys 0.853 g, best 0.870 g, worst 0.828 g).",
+    "Rate is 1.4% below the 30-day average (₹11,722).",
+    "Cheapest-rank: 6 of 30 days (1 = cheapest).",
+    "Up 0.16% vs previous day (₹11,538).",
+    "Rate has risen 3 days in a row.",
+    "Vs 70-day average: -5.0%."
   ],
-  "avg_30d": 11721.17,
-  "pct_vs_avg": -1.56,
-  "rank_30d": 5,
+  "avg_30d": 11721.77,
+  "pct_vs_avg": -1.41,
+  "rank_30d": 6,
   "window": 30,
   "store": "chandukaka-alandi",
   "store_label": "Chandukaka Alandi",
@@ -298,7 +300,7 @@
     },
     {
       "date": "2027-01-02",
-      "rate": 11538.0
+      "rate": 11556.0
     }
   ],
   "silver": {
